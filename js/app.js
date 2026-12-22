@@ -1,0 +1,622 @@
+document.addEventListener("DOMContentLoaded", async () => {
+  // Cargar precios y fotos actualizados desde data/hostal.json (si existe en el hosting)
+  try {
+    const res = await fetch(`data/hostal.json?v=${Date.now()}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.habitaciones) && data.habitaciones.length) {
+        HOSTAL.habitaciones = data.habitaciones;
+      }
+    }
+  } catch { /* En apertura local sin servidor usa config.js */ }
+
+  // ---------- 1. Textos desde config.js ----------
+  document.querySelectorAll("[data-text]").forEach(el => {
+    el.textContent = HOSTAL[el.dataset.text] || "";
+  });
+  if (!document.title.includes("Catálogo")) {
+    document.title = `${HOSTAL.nombre} | Guía de bienvenida`;
+  }
+
+  const pad = n => String(n).padStart(2, "0");
+  const horaTxt = h => `${pad(h)}:00`;
+  const textoRecepEl = document.getElementById("textoRecepcion");
+  if (textoRecepEl) {
+    textoRecepEl.textContent = HOSTAL.recepcion24h
+      ? "24 horas"
+      : `${horaTxt(HOSTAL.recepcionInicio)} a ${horaTxt(HOSTAL.recepcionFin)}`;
+  }
+  const subRecep = document.getElementById("subRecepcion");
+  if (subRecep && !HOSTAL.recepcion24h) subRecep.textContent = "Fuera de este horario, escríbenos por WhatsApp";
+
+  // ---------- 2. Enlaces ----------
+  const msgHola = encodeURIComponent(`Hola, me comunico desde la guía digital de ${HOSTAL.nombre}.`);
+  const linkWa = `https://wa.me/${HOSTAL.whatsapp}?text=${msgHola}`;
+  const setHref = (id, url) => { const el = document.getElementById(id); if (el) el.href = url; };
+  setHref("btnFlotante", linkWa);
+  setHref("btnMapa", HOSTAL.mapsUrl);
+  setHref("btnQuickMapa", HOSTAL.mapsUrl);
+
+  const telHref = HOSTAL.telefono ? `tel:${HOSTAL.telefono.replace(/[^\d+]/g, "")}` : "";
+  const colLlamar = document.getElementById("colLlamar");
+  const btnQuickLlamar = document.getElementById("btnQuickLlamar");
+  if (colLlamar) {
+    if (telHref) setHref("btnLlamar", telHref);
+    else colLlamar.remove();
+  }
+  if (btnQuickLlamar) {
+    if (telHref) btnQuickLlamar.href = telHref;
+    else btnQuickLlamar.remove();
+  }
+
+  const colEmail = document.getElementById("colEmail");
+  if (colEmail) {
+    if (HOSTAL.email) setHref("btnEmail", `mailto:${HOSTAL.email}`);
+    else colEmail.remove();
+  }
+
+  // ---------- 3. Saludo y estado de recepción (hora de Lima) ----------
+  function horaLocalHostal() {
+    const partes = new Intl.DateTimeFormat("es-PE", {
+      timeZone: HOSTAL.zonaHoraria, hour: "numeric", minute: "numeric", hour12: false
+    }).formatToParts(new Date());
+    const h = parseInt(partes.find(p => p.type === "hour").value, 10) % 24;
+    const m = parseInt(partes.find(p => p.type === "minute").value, 10);
+    return h + m / 60;
+  }
+
+  function actualizarEstado() {
+    const saludoEl = document.getElementById("saludo");
+    const pill = document.getElementById("estadoRecepcion");
+    if (!saludoEl && !pill) return;
+
+    const ahora = horaLocalHostal();
+    if (saludoEl) {
+      const saludo = ahora < 12 ? "Buenos días" : ahora < 19 ? "Buenas tardes" : "Buenas noches";
+      saludoEl.textContent = `${saludo}, bienvenido`;
+    }
+
+    if (pill) {
+      const abierto = HOSTAL.recepcion24h || (HOSTAL.recepcionInicio <= HOSTAL.recepcionFin
+        ? ahora >= HOSTAL.recepcionInicio && ahora < HOSTAL.recepcionFin
+        : ahora >= HOSTAL.recepcionInicio || ahora < HOSTAL.recepcionFin);
+      pill.classList.toggle("abierto", abierto);
+      pill.classList.toggle("cerrado", !abierto);
+      document.getElementById("estadoTexto").textContent = HOSTAL.recepcion24h
+        ? "Recepción abierta las 24 horas"
+        : abierto ? "Recepción abierta ahora" : "Recepción cerrada ahora";
+    }
+  }
+  actualizarEstado();
+  setInterval(actualizarEstado, 60000);
+
+  // ---------- 4. Botones "Copiar" ----------
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const texto = HOSTAL[btn.dataset.copy];
+      const original = btn.innerHTML;
+      try {
+        await navigator.clipboard.writeText(texto);
+        btn.innerHTML = '<i class="bi bi-check2"></i> Copiado';
+      } catch {
+        btn.innerHTML = "No se pudo copiar";
+      }
+      setTimeout(() => (btn.innerHTML = original), 1800);
+    });
+  });
+
+  // ---------- 5. Catálogo y vista demostrativa de habitaciones ----------
+  const select = document.getElementById("rHabitacion");
+  const lista = document.getElementById("listaHabitaciones");
+  const preview = document.getElementById("previewHabitaciones");
+  const filtroWrap = document.getElementById("filtroHabitaciones");
+
+  HOSTAL.habitaciones.forEach(h => select.add(new Option(h.nombre, h.nombre)));
+
+  const fotosDe = h => (Array.isArray(h.fotos) && h.fotos.length ? h.fotos : (h.foto ? [h.foto] : []));
+
+  // Vista demostrativa en página principal (index.html)
+  if (preview) {
+    HOSTAL.habitaciones.forEach(h => {
+      const fotos = fotosDe(h);
+      const media = fotos.length
+        ? `<img src="${fotos[0]}" alt="Habitación ${h.nombre}" loading="lazy">`
+        : `<div class="room-ph"><i class="bi ${h.icono || "bi-door-open"}"></i></div>`;
+
+      const col = document.createElement("div");
+      col.className = "col-12 col-md-6";
+      col.innerHTML = `
+        <article class="room">
+          <div class="room-media">${media}</div>
+          <div class="room-body">
+            <h3>${h.nombre}</h3>
+            <div class="room-meta">
+              <span><i class="bi bi-person"></i> Hasta ${h.capacidad} ${h.capacidad > 1 ? "personas" : "persona"}</span>
+              ${h.cama ? `<span>· ${h.cama}</span>` : ""}
+            </div>
+            <p>${h.descripcion}</p>
+            <div class="room-demo-foot">
+              <button type="button" class="btn btn-light-card btn-sm" data-detail="${h.nombre}">
+                Ver detalle
+              </button>
+              <a href="catalogo.html" class="btn btn-granate btn-sm">
+                Ir al catálogo <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </article>`;
+      preview.appendChild(col);
+    });
+  }
+
+  function renderHabitaciones(filtro = "all") {
+    if (!lista) return;
+    const items = HOSTAL.habitaciones.filter(h => {
+      if (filtro === "all") return true;
+      if (filtro === "3+") return h.capacidad >= 3;
+      return h.capacidad === Number(filtro);
+    });
+
+    lista.innerHTML = "";
+    if (!items.length) {
+      lista.innerHTML = '<div class="col-12"><p class="muted text-center py-3">No hay habitaciones para esta capacidad.</p></div>';
+      return;
+    }
+
+    items.forEach(h => {
+      const fotos = fotosDe(h);
+      const precioNoche = h.precio ? `S/ ${h.precio} <small>/ noche</small>` : "Consultar precio";
+      const precioHora = h.precioHora ? `<div class="small text-muted">S/ ${h.precioHora} / hora</div>` : "";
+      const media = fotos.length
+        ? `<img src="${fotos[0]}" alt="Habitación ${h.nombre}" loading="lazy">`
+        : `<div class="room-ph"><i class="bi ${h.icono || "bi-door-open"}"></i></div>`;
+
+      const amenidades = (h.amenidades || []).slice(0, 3)
+        .map(a => `<span class="amenity-tag">${a}</span>`).join("");
+
+      const col = document.createElement("div");
+      col.className = "col-12 col-md-6";
+      col.innerHTML = `
+        <article class="room">
+          <div class="room-media">${media}</div>
+          <div class="room-body">
+            <h3>${h.nombre}</h3>
+            <div class="room-meta">
+              <span><i class="bi bi-person"></i> Hasta ${h.capacidad} ${h.capacidad > 1 ? "personas" : "persona"}</span>
+              ${h.cama ? `<span>· ${h.cama}</span>` : ""}
+            </div>
+            <p>${h.descripcion}</p>
+            ${amenidades ? `<div class="room-amenities">${amenidades}</div>` : ""}
+            <div class="room-foot">
+              <div>
+                <span class="room-price">${precioNoche}</span>
+                ${precioHora}
+              </div>
+              <div class="room-actions">
+                <button type="button" class="btn btn-light-card btn-sm" data-detail="${h.nombre}">
+                  Ver detalle
+                </button>
+                <button type="button" class="btn btn-granate btn-sm" data-bs-toggle="modal" data-bs-target="#modalReserva" data-room="${h.nombre}">
+                  Reservar
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      lista.appendChild(col);
+    });
+  }
+
+  renderHabitaciones("all");
+
+  if (filtroWrap) {
+    filtroWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      filtroWrap.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderHabitaciones(btn.dataset.filter);
+    });
+  }
+
+  // Detalle y reserva desde vista demostrativa o catálogo
+  const modalDetEl = document.getElementById("modalHabitacion");
+  const modalDet = modalDetEl ? new bootstrap.Modal(modalDetEl) : null;
+  let habDetalleActual = null;
+
+  function abrirDetalle(nombre) {
+    if (!modalDet) return;
+    const h = HOSTAL.habitaciones.find(x => x.nombre === nombre);
+    if (!h) return;
+    habDetalleActual = h.nombre;
+
+    document.getElementById("detNombre").textContent = `Habitación ${h.nombre}`;
+    document.getElementById("detSubtitulo").textContent =
+      `Hasta ${h.capacidad} ${h.capacidad > 1 ? "personas" : "persona"}${h.cama ? ` · ${h.cama}` : ""}`;
+    document.getElementById("detDescripcion").textContent = h.descripcion;
+    const detPrecioTxt = h.precio
+      ? `S/ ${h.precio} / noche${h.precioHora ? ` · S/ ${h.precioHora} / hora` : ""}`
+      : "Consultar precio";
+    document.getElementById("detPrecio").textContent = detPrecioTxt;
+
+    document.getElementById("detAmenidades").innerHTML = (h.amenidades || [])
+      .map(a => `<span class="amenity-tag"><i class="bi bi-check2"></i> ${a}</span>`).join("");
+
+    const fotos = fotosDe(h);
+    const detMedia = document.getElementById("detMedia");
+    if (fotos.length > 1) {
+      const slides = fotos.map((src, i) => `
+        <div class="carousel-item ${i === 0 ? "active" : ""}">
+          <img src="${src}" alt="Habitación ${h.nombre} ${i + 1}">
+        </div>`).join("");
+      detMedia.innerHTML = `
+        <div id="carouselHab" class="carousel slide" data-bs-ride="false">
+          <div class="carousel-inner">${slides}</div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselHab" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselHab" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>`;
+    } else if (fotos.length === 1) {
+      detMedia.innerHTML = `<img src="${fotos[0]}" alt="Habitación ${h.nombre}">`;
+    } else {
+      detMedia.innerHTML = `<div class="room-ph"><i class="bi ${h.icono || "bi-door-open"}"></i></div>`;
+    }
+
+    modalDet.show();
+  }
+
+  [lista, preview].filter(Boolean).forEach(cont => {
+    cont.addEventListener("click", e => {
+      const btnRoom = e.target.closest("[data-room]");
+      if (btnRoom) { select.value = btnRoom.dataset.room; actualizarResumen(); return; }
+
+      const btnDet = e.target.closest("[data-detail]");
+      if (btnDet) abrirDetalle(btnDet.dataset.detail);
+    });
+  });
+
+  const detBtnReservar = document.getElementById("detBtnReservar");
+  if (detBtnReservar && modalDet) {
+    detBtnReservar.addEventListener("click", () => {
+      if (habDetalleActual) {
+        select.value = habDetalleActual;
+        actualizarResumen();
+      }
+      modalDet.hide();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("modalReserva")).show();
+    });
+  }
+
+  // ---------- 5b. Redes sociales en botón flotante ----------
+  const fabRedes = document.getElementById("fabRedes");
+  const redesActivas = (HOSTAL.redes || []).filter(r => r.url);
+  if (fabRedes && redesActivas.length) {
+    fabRedes.innerHTML = redesActivas.map(r => `
+      <a class="fab-item ${r.clase || ""}" href="${r.url}" target="_blank" rel="noopener" aria-label="${r.nombre}">
+        <span class="fab-label">${r.nombre}</span>
+        <span class="fab-bubble"><i class="bi ${r.icono}"></i></span>
+      </a>`).join("");
+  }
+
+  // ---------- 5e. Servicios y reglamento ----------
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const quitarSiVacio = (idSeccion, arr) => {
+    const sec = document.getElementById(idSeccion);
+    if (sec && !(arr && arr.length)) sec.remove();
+    return sec && arr && arr.length;
+  };
+
+  if (quitarSiVacio("seccionServicios", HOSTAL.servicios)) {
+    document.getElementById("listaServicios").innerHTML = HOSTAL.servicios.map(x =>
+      `<div class="service-item"><i class="bi ${esc(x.icono || "bi-check2")}"></i><span>${esc(x.nombre)}</span></div>`).join("");
+  }
+
+  const listaReg = document.getElementById("listaReglamento");
+  if (listaReg) listaReg.innerHTML = (HOSTAL.reglamento || []).map(r => `<li>${esc(r)}</li>`).join("");
+
+  // ---------- 5f. Lugares recomendados y pedir artículos a habitación ----------
+  const listaLugares = document.getElementById("listaLugares");
+  if (listaLugares) {
+    const lugares = HOSTAL.lugaresRecomendados || [];
+    listaLugares.innerHTML = lugares.length
+      ? lugares.map(l => `
+          <div class="place-card">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <strong>${esc(l.nombre)}</strong>
+                <div class="small text-muted">${esc(l.categoria)}</div>
+              </div>
+              ${l.mapa ? `<a href="${esc(l.mapa)}" target="_blank" rel="noopener" class="btn btn-light-card btn-sm flex-shrink-0"><i class="bi bi-geo-alt"></i> Mapa</a>` : ""}
+            </div>
+            ${l.descripcion ? `<p class="small mb-0 mt-1">${esc(l.descripcion)}</p>` : ""}
+          </div>`).join("")
+      : '<p class="muted mb-0">No hay lugares configurados.</p>';
+  }
+
+  const listaArticulos = document.getElementById("listaArticulos");
+  const formArticulos = document.getElementById("formArticulos");
+  if (listaArticulos && formArticulos) {
+    listaArticulos.innerHTML = (HOSTAL.articulosHabitacion || []).map((item, i) => `
+      <div class="col-6">
+        <label class="item-check" for="artItem${i}">
+          <input type="checkbox" id="artItem${i}" value="${esc(item)}">
+          <span>${esc(item)}</span>
+        </label>
+      </div>`).join("");
+
+    formArticulos.addEventListener("submit", e => {
+      e.preventDefault();
+      const artError = document.getElementById("artError");
+      if (!formArticulos.checkValidity()) {
+        formArticulos.classList.add("was-validated");
+        return;
+      }
+      const elegidos = Array.from(listaArticulos.querySelectorAll("input:checked")).map(el => el.value);
+      const notas = document.getElementById("artNotas").value.trim();
+      if (!elegidos.length && !notas) {
+        artError.classList.remove("d-none");
+        return;
+      }
+      artError.classList.add("d-none");
+
+      const hab = document.getElementById("artHab").value.trim();
+      const nombre = document.getElementById("artNombre").value.trim();
+      const mensaje =
+`Hola recepción de ${HOSTAL.nombre}, solicito artículos para mi habitación:
+
+*Habitación:* ${hab}
+*Huésped:* ${nombre}${elegidos.length ? `\n*Artículos:*\n- ${elegidos.join("\n- ")}` : ""}${notas ? `\n*Detalle adicional:* ${notas}` : ""}
+
+Muchas gracias.`;
+
+      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    });
+  }
+
+  // ---------- 5c. Código QR para WiFi ----------
+  const wifiQrEl = document.getElementById("wifiQrCode");
+  const modalWifiEl = document.getElementById("modalWifiQr");
+  if (wifiQrEl && modalWifiEl) {
+    const escQr = v => String(v || "").replace(/([\\;,:"])/g, "\\$1");
+    let qrGenerado = false;
+    modalWifiEl.addEventListener("show.bs.modal", () => {
+      if (qrGenerado || typeof QRCode === "undefined") return;
+      const red = HOSTAL.wifiRed || "";
+      const clave = HOSTAL.wifiClave || "";
+      const payload = `WIFI:T:WPA;S:${escQr(red)};P:${escQr(clave)};;`;
+      wifiQrEl.innerHTML = "";
+      new QRCode(wifiQrEl, {
+        text: payload,
+        width: 180,
+        height: 180,
+        colorDark: "#2B1E1E",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      qrGenerado = true;
+
+      const aviso = document.getElementById("wifiQrAviso");
+      if (aviso && (!red || /por confirmar/i.test(red) || !clave || /por confirmar/i.test(clave))) {
+        aviso.classList.remove("d-none");
+      }
+    });
+  }
+
+  // ---------- 5d. Reseñas de huéspedes ----------
+  const seccionResenas = document.getElementById("seccionResenas");
+  const listaResenas = document.getElementById("listaResenas");
+  if (listaResenas) {
+    const resenas = HOSTAL.resenas || [];
+    if (!resenas.length) {
+      if (seccionResenas) seccionResenas.remove();
+    } else {
+      const ratingVal = document.getElementById("ratingValor");
+      const ratingTot = document.getElementById("ratingTotal");
+      if (ratingVal) ratingVal.textContent = HOSTAL.calificacion || "5.0";
+      if (ratingTot) ratingTot.textContent = HOSTAL.totalResenas ? `(${HOSTAL.totalResenas})` : "";
+
+      const btnRes = document.getElementById("btnResenas");
+      if (btnRes) {
+        if (HOSTAL.resenasUrl) btnRes.href = HOSTAL.resenasUrl;
+        else btnRes.remove();
+      }
+
+      const estrellasHtml = n => {
+        const llenas = Math.max(0, Math.min(5, Number(n) || 5));
+        return '<i class="bi bi-star-fill"></i>'.repeat(llenas) +
+               '<i class="bi bi-star"></i>'.repeat(5 - llenas);
+      };
+
+      listaResenas.innerHTML = resenas.map(r => `
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-stars" aria-label="${r.estrellas} de 5 estrellas">${estrellasHtml(r.estrellas)}</span>
+            <span class="review-date">${r.fecha || ""}</span>
+          </div>
+          <p class="review-text">“${r.comentario}”</p>
+          <span class="review-author">${r.autor}</span>
+        </article>`).join("");
+    }
+  }
+
+  // ---------- 6. Formulario de reserva (por noche y por horas) ----------
+  const llegada = document.getElementById("rLlegada");
+  const salida = document.getElementById("rSalida");
+  const fechaHoras = document.getElementById("rFechaHoras");
+  const horaInicio = document.getElementById("rHoraInicio");
+  const cantHoras = document.getElementById("rCantHoras");
+  const grupoNoche = document.getElementById("grupoNoche");
+  const grupoHoras = document.getElementById("grupoHoras");
+  const modoNoche = document.getElementById("rModoNoche");
+  const modoHoras = document.getElementById("rModoHoras");
+  const resumen = document.getElementById("resumenReserva");
+  const btnEnviar = document.getElementById("btnEnviarReserva");
+
+  const _d = new Date();
+  const hoy = `${_d.getFullYear()}-${pad(_d.getMonth() + 1)}-${pad(_d.getDate())}`;  // fecha local, no UTC
+  llegada.min = hoy;
+  salida.min = hoy;
+  if (fechaHoras) {
+    fechaHoras.min = hoy;
+    fechaHoras.value = hoy;
+  }
+
+  const formatoFecha = f => f.split("-").reverse().join("/");
+  const modoActual = () => (modoHoras && modoHoras.checked ? "horas" : "noche");
+
+  function noches() {
+    if (!llegada.value || !salida.value) return 0;
+    return Math.round((new Date(salida.value) - new Date(llegada.value)) / 86400000);
+  }
+
+  function sumarHorasISO(fechaStr, horaStr, horas) {
+    const [y, m, d] = fechaStr.split("-").map(Number);
+    const [hh, mm] = horaStr.split(":").map(Number);
+    const dt = new Date(y, m - 1, d, hh, mm);
+    dt.setTime(dt.getTime() + Number(horas) * 3600000);
+    return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+  }
+
+  function calcularRangoReserva() {
+    const modo = modoActual();
+    if (modo === "horas") {
+      if (!fechaHoras.value || !horaInicio.value) return null;
+      const horas = Number(cantHoras.value) || 4;
+      const inicio = `${fechaHoras.value}T${horaInicio.value}`;
+      const fin = sumarHorasISO(fechaHoras.value, horaInicio.value, horas);
+      return { modo, inicio, fin, unidades: horas };
+    }
+    const n = noches();
+    if (n <= 0) return null;
+    return {
+      modo,
+      inicio: llegada.value,
+      fin: salida.value,
+      unidades: n
+    };
+  }
+
+  function alternarModo() {
+    const esHoras = modoActual() === "horas";
+    grupoNoche.classList.toggle("d-none", esHoras);
+    grupoHoras.classList.toggle("d-none", !esHoras);
+    llegada.required = !esHoras;
+    salida.required = !esHoras;
+    if (fechaHoras) fechaHoras.required = esHoras;
+    if (horaInicio) horaInicio.required = esHoras;
+    actualizarResumen();
+  }
+
+  function actualizarResumen() {
+    const rango = calcularRangoReserva();
+    if (!rango) {
+      resumen.classList.add("d-none");
+      if (btnEnviar) btnEnviar.disabled = false;
+      return;
+    }
+
+    const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
+    let texto = "";
+    if (rango.modo === "horas") {
+      const horaFin = rango.fin.split("T")[1];
+      texto = `<i class="bi bi-clock"></i> ${rango.unidades} horas (sale ${formatoFecha(rango.fin.split("T")[0])} ${horaFin})`;
+      if (hab && hab.precioHora) {
+        texto += ` · Total estimado: <strong>S/ ${hab.precioHora * rango.unidades}</strong>`;
+      } else {
+        texto += " · Precio por confirmar";
+      }
+    } else {
+      texto = `<i class="bi bi-moon-stars"></i> ${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}`;
+      if (hab && hab.precio) {
+        texto += ` · Total estimado: <strong>S/ ${hab.precio * rango.unidades}</strong>`;
+      } else {
+        texto += " · Precio por confirmar";
+      }
+    }
+
+    resumen.innerHTML = texto;
+    resumen.classList.remove("d-none");
+    if (btnEnviar) btnEnviar.disabled = false;
+  }
+
+  llegada.addEventListener("change", () => {
+    salida.min = llegada.value || hoy;
+    if (salida.value && salida.value <= llegada.value) salida.value = "";
+    actualizarResumen();
+  });
+  salida.addEventListener("change", actualizarResumen);
+  select.addEventListener("change", actualizarResumen);
+  if (modoNoche) modoNoche.addEventListener("change", alternarModo);
+  if (modoHoras) modoHoras.addEventListener("change", alternarModo);
+  if (fechaHoras) fechaHoras.addEventListener("change", actualizarResumen);
+  if (horaInicio) horaInicio.addEventListener("change", actualizarResumen);
+  if (cantHoras) cantHoras.addEventListener("change", actualizarResumen);
+
+  document.getElementById("formReserva").addEventListener("submit", e => {
+    e.preventDefault();
+    const form = e.target;
+    const rango = calcularRangoReserva();
+
+    if (modoActual() === "noche") {
+      salida.setCustomValidity(noches() <= 0 ? "La salida debe ser posterior a la llegada" : "");
+    } else {
+      salida.setCustomValidity("");
+    }
+
+    if (!form.checkValidity() || !rango) {
+      form.classList.add("was-validated");
+      return;
+    }
+
+    const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
+    const total = rango.modo === "horas"
+      ? (hab && hab.precioHora ? hab.precioHora * rango.unidades : null)
+      : (hab && hab.precio ? hab.precio * rango.unidades : null);
+
+    const nombre = document.getElementById("rNombre").value.trim();
+    const telefono = document.getElementById("rTelefono").value.trim();
+    const huespedes = document.getElementById("rHuespedes").value;
+    const notas = document.getElementById("rNotas").value.trim();
+
+    const detalleTiempo = rango.modo === "horas"
+      ? `*Modalidad:* Por horas (${rango.unidades} h)\n*Fecha:* ${formatoFecha(rango.inicio.split("T")[0])}\n*Horario:* ${rango.inicio.split("T")[1]} a ${rango.fin.split("T")[1]}`
+      : `*Modalidad:* Por noche (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"})\n*Llegada:* ${formatoFecha(llegada.value)}\n*Salida:* ${formatoFecha(salida.value)}`;
+
+    const mensaje =
+`Hola, quisiera solicitar una reserva en ${HOSTAL.nombre}:
+
+*Nombre:* ${nombre}
+*Celular:* ${telefono}
+*Habitación:* ${select.value}
+${detalleTiempo}
+*Huéspedes:* ${huespedes}${total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
+
+¿Tienen disponibilidad? Gracias.`;
+
+    const waUrl = `https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+    form.classList.remove("was-validated");
+    window.open(waUrl, "_blank");
+  });
+
+  // ---------- 7. Animaciones de entrada ----------
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach((el, i) => {
+      el.style.transitionDelay = `${Math.min(i, 3) * 70}ms`;
+      obs.observe(el);
+    });
+  } else {
+    reveals.forEach(el => el.classList.add("visible"));
+  }
+});

@@ -1,0 +1,257 @@
+// Aquí se cambian los datos del hostal. No hace falta tocar nada más.
+const HOSTAL = {
+  nombre: "Hostal Princess",
+  whatsapp: "51930499050",              // código de país + número, sin + ni espacios
+  zonaHoraria: "America/Lima",
+  direccion: "Hostal Princess - Av. Gregorio Albarracín 205",
+  ciudad: "Tacna, Perú",
+  mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=-18.0135365,-70.2457962",
+
+  // Horario de recepción en formato 24 h (ej. 8 = 8:00, 22 = 22:00).
+  // Valores TEMPORALES: cámbialos cuando el dueño confirme el horario real.
+  recepcion24h: true,                  // true = atención las 24 h (ignora inicio/fin)
+  recepcionInicio: 8,
+  recepcionFin: 22,
+
+  checkin: "Las 24 H",
+  checkout: "Las 24 H",
+
+  // EJEMPLO para el boceto: cambiar por los datos reales.
+  wifiRed: "Hostal_Princess",
+  wifiClave: "princess2026",
+
+  telefono: "+51 930 499 050",         // botón "Llamar" (vacío = se oculta)
+
+  instagram: "https://instagram.com/hostalprincess",
+  email: "",                            // ej: "hostal@correo.com" (vacío = se oculta)
+
+  // Redes sociales visibles en la sección "Síguenos" (enlaces de ejemplo: cámbialos por los reales).
+  redes: [
+    {
+      nombre: "Instagram",
+      usuario: "@hostalprincess",
+      url: "https://instagram.com/hostalprincess",
+      icono: "bi-instagram",
+      clase: "social-ig"
+    },
+    {
+      nombre: "Facebook",
+      usuario: "Hostal Princess",
+      url: "https://facebook.com/hostalprincess",
+      icono: "bi-facebook",
+      clase: "social-fb"
+    },
+    {
+      nombre: "TikTok",
+      usuario: "@hostalprincess",
+      url: "https://tiktok.com/@hostalprincess",
+      icono: "bi-tiktok",
+      clase: "social-tt"
+    }
+  ],
+
+  // (el reglamento ahora está en la lista "reglamento" de más abajo)
+
+  // Reseñas de huéspedes: EJEMPLO para el boceto. Reemplazar por las reales de Google Maps antes de publicar.
+  resenasUrl: "https://www.google.com/maps/search/?api=1&query=-18.0135365,-70.2457962",
+  calificacion: "4.8",
+  totalResenas: 42,
+  resenas: [
+    {
+      autor: "Carlos M.",
+      estrellas: 5,
+      fecha: "Hace 2 semanas",
+      comentario: "Muy buena ubicación céntrica, habitaciones limpias y atención amable."
+    },
+    {
+      autor: "Lucía R.",
+      estrellas: 5,
+      fecha: "Hace 1 mes",
+      comentario: "Excelente relación calidad-precio. Ideal para descansar tranquilo en Tacna."
+    },
+    {
+      autor: "Diego P.",
+      estrellas: 4,
+      fecha: "Hace 1 mes",
+      comentario: "Check-in rápido y buena señal de WiFi. Sin duda volvería."
+    }
+  ],
+
+
+  // ---- Temas festivos (cambian solos según la fecha) ----
+  // festivos: false = desactiva todo. temaForzado: "navidad" | "halloween" | "patrias" | "sanvalentin" (null = automático por fecha).
+  // Para ver todos los temas en el boceto, abre la página con  ?demo=1
+  festivos: true,
+  temaForzado: null,
+  temasFestivos: {
+    sanvalentin: {
+      desde: [2, 7], hasta: [2, 15],
+      mensaje: "💘 Feliz San Valentín",
+      items: ["💖", "💗", "💕", "❤️", "💘"],
+      modo: "subir",
+      colores: { granate: "#C2185B", oscuro: "#8E1146", acento: "#FFD3E1" }
+    },
+    patrias: {
+      desde: [7, 20], hasta: [7, 31],
+      mensaje: "¡Felices Fiestas Patrias! 28 y 29 de julio",
+      items: ["flag", "flag", "🎉"],
+      confeti: true,
+      modo: "caer",
+      colores: { granate: "#D91023", oscuro: "#A50D1C", acento: "#FFFFFF" }
+    },
+    halloween: {
+      desde: [10, 20], hasta: [11, 1],
+      mensaje: "🎃 Feliz Halloween",
+      items: ["🎃", "🦇", "👻", "🕸️", "🦇"],
+      modo: "caer",
+      colores: { granate: "#5E2B97", oscuro: "#3E1A68", acento: "#FF9A3C" }
+    },
+    navidad: {
+      desde: [12, 1], hasta: [1, 1],
+      mensaje: "🎄 ¡Feliz Navidad!",
+      items: ["🎄", "🎅", "❄️", "❄️", "⛄", "🎁", "⭐"],
+      modo: "caer",
+      colores: { granate: "#B3202A", oscuro: "#7F141C", acento: "#F2D27A" }
+    }
+  },
+
+  // ---- EJEMPLOS para el boceto: reemplazar por los datos reales del hostal ----
+
+  // Servicios generales del hostal (iconos de Bootstrap Icons)
+  servicios: [
+    { icono: "bi-clock-history", nombre: "Recepción 24 horas" },
+    { icono: "bi-wifi",          nombre: "WiFi gratis" },
+    { icono: "bi-cup-hot",       nombre: "Desayuno incluido" },
+    { icono: "bi-p-square",      nombre: "Estacionamiento" },
+    { icono: "bi-airplane",      nombre: "Traslado al aeropuerto (con costo)" },
+    { icono: "bi-luggage",       nombre: "Guardado de equipaje" },
+    { icono: "bi-droplet-half",  nombre: "Agua caliente" },
+    { icono: "bi-tv",            nombre: "TV por cable" },
+    { icono: "bi-shield-check",  nombre: "Cámaras de seguridad" },
+    { icono: "bi-basket",        nombre: "Lavandería (con costo)" }
+  ],
+
+  // Reglamento interno (se muestra en una ventana, ya no hace falta el PDF)
+  reglamento: [
+    "Check-in y check-out las 24 horas, según disponibilidad.",
+    "Presentar documento de identidad de todos los huéspedes al ingresar.",
+    "Respetar el silencio entre las 10:00 p. m. y las 7:00 a. m.",
+    "No se permite fumar ni consumir sustancias ilegales dentro del hostal.",
+    "No se permiten visitas en las habitaciones sin autorización de recepción.",
+    "El hostal no se responsabiliza por objetos de valor no entregados en recepción.",
+    "Cualquier daño en la habitación será asumido por el huésped."
+  ],
+
+  // Lugares recomendados cerca del hostal (Tacna)
+  lugaresRecomendados: [
+    {
+      nombre: "Paseo Cívico y Arco Parabólico",
+      categoria: "Turismo · 5 min a pie",
+      descripcion: "Centro histórico de Tacna, Catedral y pileta ornamental.",
+      mapa: "https://www.google.com/maps/search/?api=1&query=Paseo+Civico+Tacna"
+    },
+    {
+      nombre: "Mercado Central de Tacna",
+      categoria: "Comida y compras · 6 min a pie",
+      descripcion: "Ideal para desayunos típicos, jugos y compras locales.",
+      mapa: "https://www.google.com/maps/search/?api=1&query=Mercado+Central+Tacna"
+    },
+    {
+      nombre: "Alameda Bolognesi",
+      categoria: "Paseo y cafés · 8 min a pie",
+      descripcion: "Zona tranquila para caminar, tomar café o cenar.",
+      mapa: "https://www.google.com/maps/search/?api=1&query=Alameda+Bolognesi+Tacna"
+    },
+    {
+      nombre: "Terminal Terrestre Manuel A. Odría",
+      categoria: "Transporte · 10 min en taxi",
+      descripcion: "Salidas interprovinciales y hacia Arica.",
+      mapa: "https://www.google.com/maps/search/?api=1&query=Terminal+Terrestre+Tacna"
+    }
+  ],
+
+  // Artículos que el huésped puede pedir a su habitación por WhatsApp
+  articulosHabitacion: [
+    "Toalla adicional",
+    "Almohada extra",
+    "Frazada adicional",
+    "Papel higiénico",
+    "Jabón / Shampoo",
+    "Botella de agua",
+    "Plancha de ropa",
+    "Revisión de TV / WiFi"
+  ],
+
+  // Catálogo de habitaciones. precio en soles por noche; null = "Consultar precio".
+  // OJO: los precios actuales son DE EJEMPLO para el boceto. Cambiarlos por los reales del hostal.
+  // fotos: lista de rutas, ej. ["assets/img/ind-1.jpg", "assets/img/ind-2.jpg"] (vacío = muestra ícono).
+  habitaciones: [
+    {
+      nombre: "Individual",
+      capacidad: 1,
+      cama: "1 cama de 1.5 plazas",
+      descripcion: "Ideal para viajeros solos. Ambiente tranquilo, baño privado y excelente iluminación.",
+      amenidades: ["Baño privado", "WiFi", "TV Cable", "Agua caliente"],
+      precio: 50,
+      precioHora: 15,
+      numeros: ["101", "102", "103", "104", "105"],
+      fotos: [
+        "hostal/Habitacion-simple-1.webp",
+        "hostal/images.jpg",
+        "hostal/images (2).jpg"
+      ],
+      icono: "bi-person"
+    },
+    {
+      nombre: "Doble",
+      capacidad: 2,
+      cama: "2 camas de 1.5 plazas",
+      descripcion: "Dos camas separadas, perfecta para amigos, familiares o compañeros de viaje.",
+      amenidades: ["Baño privado", "WiFi", "TV Cable", "Agua caliente"],
+      precio: 80,
+      precioHora: 20,
+      numeros: ["201", "202", "203", "204", "205"],
+      fotos: [
+        "hostal/images (10).jpg",
+        "hostal/images (11).jpg"
+      ],
+      icono: "bi-people"
+    },
+    {
+      nombre: "Matrimonial",
+      capacidad: 2,
+      cama: "1 cama de 2 plazas",
+      descripcion: "Cama matrimonial amplia, diseñada para parejas que buscan descanso y comodidad.",
+      amenidades: ["Baño privado", "WiFi", "TV Cable", "Agua caliente"],
+      precio: 70,
+      precioHora: 20,
+      numeros: ["301", "302", "303", "304", "305", "306"],
+      fotos: [
+        "hostal/546028886.jpg",
+        "hostal/images (1).jpg",
+        "hostal/images (4).jpg",
+        "hostal/images (5).jpg",
+        "hostal/images (6).jpg",
+        "hostal/images (7).jpg",
+        "hostal/images (8).jpg"
+      ],
+      icono: "bi-heart"
+    },
+    {
+      nombre: "Triple Familiar",
+      capacidad: 3,
+      cama: "3 camas de 1.5 plazas",
+      descripcion: "Habitación espaciosa para grupos pequeños o familias que desean compartir estancia.",
+      amenidades: ["Baño privado", "WiFi", "TV Cable", "Agua caliente", "Espacio amplio"],
+      precio: 110,
+      precioHora: 25,
+      numeros: ["401", "402", "403", "404"],
+      fotos: [
+        "hostal/Habitacion-Familiar-Standard.webp",
+        "hostal/images (9).jpg",
+        "hostal/3d8931e9-d749-4bc5-8429-8f169d989e7e.avif"
+      ],
+      icono: "bi-house-heart"
+    }
+  ]
+};

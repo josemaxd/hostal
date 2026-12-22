@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hostal Princess | Catálogo de habitaciones</title>
+  <meta name="description" content="Catálogo completo de habitaciones de Hostal Princess: capacidades, servicios y reservas.">
+  <meta name="theme-color" content="#8A2434">
+
+  <!-- PWA -->
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="icon" type="image/png" href="assets/img/icon-192.png">
+
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero hero-compact" id="hero">
+    <div class="container">
+      <p class="eyebrow" data-text="nombre">Hostal Princess</p>
+      <h1>Catálogo de habitaciones</h1>
+      <p class="hero-sub">Elige la habitación ideal para tu estadía y consulta disponibilidad al instante.</p>
+      <nav class="hero-tabs" aria-label="Navegación principal">
+        <a href="index.html" class="hero-tab"><i class="bi bi-house-door"></i> Inicio</a>
+        <a href="catalogo.html" class="hero-tab active"><i class="bi bi-grid"></i> Catálogo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container app">
+
+    <!-- CATÁLOGO COMPLETO -->
+    <section class="card-soft reveal" id="catalogoHabitaciones">
+      <div class="catalog-head mt-0">
+        <div>
+          <h2 class="section-title mb-1"><i class="bi bi-door-open"></i> Nuestras opciones</h2>
+          <p class="muted mb-0">Filtra por capacidad para encontrar tu habitación.</p>
+        </div>
+        <div class="filter-pills" id="filtroHabitaciones" role="group" aria-label="Filtrar habitaciones por capacidad">
+          <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+          <button type="button" class="filter-btn" data-filter="1">1 persona</button>
+          <button type="button" class="filter-btn" data-filter="2">2 personas</button>
+          <button type="button" class="filter-btn" data-filter="3+">3+ personas</button>
+        </div>
+      </div>
+
+      <div class="row g-3" id="listaHabitaciones"></div>
+    </section>
+
+    <footer class="footer">
+      <span data-text="nombre"></span>
+    </footer>
+  </main>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP + REDES SOCIALES -->
+  <div class="fab-stack" id="fabStack">
+    <div class="fab-menu" id="fabRedes" aria-label="Redes sociales"></div>
+    <a id="btnFlotante" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- MODAL DETALLE DE HABITACIÓN -->
+  <div class="modal fade" id="modalHabitacion" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title mb-0" id="detNombre">Habitación</h2>
+            <small class="text-muted" id="detSubtitulo"></small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body pt-0">
+          <div class="detail-media mb-3" id="detMedia"></div>
+          <p id="detDescripcion" class="mb-3"></p>
+
+          <span class="label mb-2">Incluye</span>
+          <div class="room-amenities mb-3" id="detAmenidades"></div>
+
+          <div class="resumen d-flex justify-content-between align-items-center">
+            <span>Tarifa por noche</span>
+            <strong id="detPrecio">Consultar precio</strong>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-granate w-100 btn-lg" id="detBtnReservar">
+            <i class="bi bi-calendar-check"></i> Reservar esta habitación
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE RESERVA -->
+  <div class="modal fade" id="modalReserva" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Solicitar reserva</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+
+        <form id="formReserva" novalidate>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label d-block">Modalidad</label>
+              <div class="btn-group w-100" role="group" aria-label="Modalidad de reserva">
+                <input type="radio" class="btn-check" name="rModo" id="rModoNoche" value="noche" checked>
+                <label class="btn btn-outline-granate" for="rModoNoche"><i class="bi bi-moon-stars"></i> Por noche</label>
+                <input type="radio" class="btn-check" name="rModo" id="rModoHoras" value="horas">
+                <label class="btn btn-outline-granate" for="rModoHoras"><i class="bi bi-clock"></i> Por horas</label>
+              </div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-12 col-sm-7">
+                <label for="rNombre" class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" id="rNombre" required>
+              </div>
+              <div class="col-12 col-sm-5">
+                <label for="rTelefono" class="form-label">Celular / WhatsApp</label>
+                <input type="tel" class="form-control" id="rTelefono" placeholder="999 999 999" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="rHabitacion" class="form-label">Tipo de habitación</label>
+              <select class="form-select" id="rHabitacion" required></select>
+            </div>
+
+            <div id="grupoNoche" class="row g-3 mb-3">
+              <div class="col-6">
+                <label for="rLlegada" class="form-label">Llegada</label>
+                <input type="date" class="form-control" id="rLlegada" required>
+              </div>
+              <div class="col-6">
+                <label for="rSalida" class="form-label">Salida</label>
+                <input type="date" class="form-control" id="rSalida" required>
+              </div>
+            </div>
+
+            <div id="grupoHoras" class="row g-2 mb-3 d-none">
+              <div class="col-12 col-sm-5">
+                <label for="rFechaHoras" class="form-label">Fecha</label>
+                <input type="date" class="form-control" id="rFechaHoras">
+              </div>
+              <div class="col-6 col-sm-4">
+                <label for="rHoraInicio" class="form-label">Entrada</label>
+                <input type="time" class="form-control" id="rHoraInicio" value="18:00">
+              </div>
+              <div class="col-6 col-sm-3">
+                <label for="rCantHoras" class="form-label">Horas</label>
+                <select class="form-select" id="rCantHoras">
+                  <option value="2">2 h</option>
+                  <option value="3">3 h</option>
+                  <option value="4" selected>4 h</option>
+                  <option value="6">6 h</option>
+                  <option value="8">8 h</option>
+                  <option value="12">12 h</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="rHuespedes" class="form-label">Número de huéspedes</label>
+              <input type="number" class="form-control" id="rHuespedes" min="1" max="10" value="1" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="rNotas" class="form-label">Comentarios (opcional)</label>
+              <textarea class="form-control" id="rNotas" rows="2"></textarea>
+            </div>
+
+            <div class="resumen d-none" id="resumenReserva"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" id="btnEnviarReserva" class="btn btn-wa w-100 btn-lg">
+              <i class="bi bi-whatsapp"></i> Reservar y enviar por WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/festivos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
