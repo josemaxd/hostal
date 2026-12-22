@@ -196,6 +196,7 @@ body {
   align-items: flex-end;
   gap: .65rem;
   z-index: 1030;
+  pointer-events: none;
 }
 .fab-menu {
   display: flex;
@@ -203,6 +204,7 @@ body {
   align-items: flex-end;
   gap: .6rem;
   pointer-events: none;
+  visibility: hidden;
 }
 .fab-item {
   display: flex;
@@ -213,16 +215,25 @@ body {
   transform: translateY(16px) scale(.8);
   transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1);
 }
-.fab-stack:hover .fab-menu,
-.fab-stack:focus-within .fab-menu,
 .fab-stack.open .fab-menu {
   pointer-events: auto;
+  visibility: visible;
 }
-.fab-stack:hover .fab-item,
-.fab-stack:focus-within .fab-item,
 .fab-stack.open .fab-item {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fab-stack:hover .fab-menu,
+  .fab-stack:focus-within .fab-menu {
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .fab-stack:hover .fab-item,
+  .fab-stack:focus-within .fab-item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 .fab-stack:hover .fab-item:nth-last-child(1),
 .fab-stack.open .fab-item:nth-last-child(1) { transition-delay: 20ms; }
@@ -260,6 +271,7 @@ body {
 .fab-item.social-tt .fab-bubble { background: #111111; }
 
 .wa-float {
+  pointer-events: auto;
   width: 58px;
   height: 58px;
   border-radius: 50%;
