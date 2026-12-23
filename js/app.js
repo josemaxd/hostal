@@ -579,8 +579,8 @@ Gracias.`;
   const llegada = document.getElementById("rLlegada");
   const salida = document.getElementById("rSalida");
   const fechaHoras = document.getElementById("rFechaHoras");
-  const horaInicio = document.getElementById("rHoraInicio");
-  const cantHoras = document.getElementById("rCantHoras");
+  const earlyCheckin = document.getElementById("rEarlyCheckin");
+  const lateCheckout = document.getElementById("rLateCheckout");
   const grupoNoche = document.getElementById("grupoNoche");
   const grupoHoras = document.getElementById("grupoHoras");
   const modoNoche = document.getElementById("rModoNoche");
@@ -605,22 +605,16 @@ Gracias.`;
     return Math.round((new Date(salida.value) - new Date(llegada.value)) / 86400000);
   }
 
-  function sumarHorasISO(fechaStr, horaStr, horas) {
-    const [y, m, d] = fechaStr.split("-").map(Number);
-    const [hh, mm] = horaStr.split(":").map(Number);
-    const dt = new Date(y, m - 1, d, hh, mm);
-    dt.setTime(dt.getTime() + Number(horas) * 3600000);
-    return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-  }
-
   function calcularRangoReserva() {
     const modo = modoActual();
     if (modo === "horas") {
-      if (!fechaHoras.value || !horaInicio.value) return null;
-      const horas = Number(cantHoras.value) || 4;
-      const inicio = `${fechaHoras.value}T${horaInicio.value}`;
-      const fin = sumarHorasISO(fechaHoras.value, horaInicio.value, horas);
-      return { modo, inicio, fin, unidades: horas };
+      if (!fechaHoras || !fechaHoras.value) return null;
+      return {
+        modo,
+        fecha: fechaHoras.value,
+        early: Boolean(earlyCheckin && earlyCheckin.checked),
+        late: Boolean(lateCheckout && lateCheckout.checked)
+      };
     }
     const n = noches();
     if (n <= 0) return null;
@@ -639,7 +633,6 @@ Gracias.`;
     llegada.required = !esHoras;
     salida.required = !esHoras;
     if (fechaHoras) fechaHoras.required = esHoras;
-    if (horaInicio) horaInicio.required = esHoras;
     actualizarResumen();
   }
 
@@ -654,13 +647,16 @@ Gracias.`;
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
     let texto = "";
     if (rango.modo === "horas") {
-      const horaFin = rango.fin.split("T")[1];
-      texto = `<i class="bi bi-clock"></i> ${rango.unidades} horas (sale ${formatoFecha(rango.fin.split("T")[0])} ${horaFin})`;
-      if (hab && hab.precioHora) {
-        texto += ` · Total estimado: <strong>S/ ${hab.precioHora * rango.unidades}</strong>`;
+      texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 m. · Salida 11:00 p. m.`;
+      if (hab && hab.precio) {
+        const extraEarly = rango.early ? hab.precio * 0.5 : 0;
+        const totalEst = hab.precio + extraEarly;
+        texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
       } else {
         texto += " · Precio por confirmar";
       }
+      if (rango.early) texto += `<div class="small mt-1">+ Ingreso anticipado (50% adicional)</div>`;
+      if (rango.late) texto += `<div class="small">+ Late check-out solicitado</div>`;
     } else {
       texto = `<i class="bi bi-moon-stars"></i> ${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}`;
       if (hab && hab.precio) {
@@ -685,8 +681,8 @@ Gracias.`;
   if (modoNoche) modoNoche.addEventListener("change", alternarModo);
   if (modoHoras) modoHoras.addEventListener("change", alternarModo);
   if (fechaHoras) fechaHoras.addEventListener("change", actualizarResumen);
-  if (horaInicio) horaInicio.addEventListener("change", actualizarResumen);
-  if (cantHoras) cantHoras.addEventListener("change", actualizarResumen);
+  if (earlyCheckin) earlyCheckin.addEventListener("change", actualizarResumen);
+  if (lateCheckout) lateCheckout.addEventListener("change", actualizarResumen);
 
   document.getElementById("formReserva").addEventListener("submit", e => {
     e.preventDefault();
@@ -706,7 +702,7 @@ Gracias.`;
 
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
     const total = rango.modo === "horas"
-      ? (hab && hab.precioHora ? hab.precioHora * rango.unidades : null)
+      ? (hab && hab.precio ? hab.precio + (rango.early ? hab.precio * 0.5 : 0) : null)
       : (hab && hab.precio ? hab.precio * rango.unidades : null);
 
     const nombre = document.getElementById("rNombre").value.trim();
@@ -715,7 +711,7 @@ Gracias.`;
     const notas = document.getElementById("rNotas").value.trim();
 
     const detalleTiempo = rango.modo === "horas"
-      ? `*Modalidad:* Por horas (${rango.unidades} h)\n*Fecha:* ${formatoFecha(rango.inicio.split("T")[0])}\n*Horario:* ${rango.inicio.split("T")[1]} a ${rango.fin.split("T")[1]}`
+      ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 m. · Salida 11:00 p. m.${rango.early ? "\n*Ingreso anticipado:* Sí (50% adicional)" : ""}${rango.late ? "\n*Late check-out:* Sí" : ""}`
       : `*Modalidad:* Por noche (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"})\n*Llegada:* ${formatoFecha(llegada.value)}\n*Salida:* ${formatoFecha(salida.value)}`;
 
     const mensaje =
