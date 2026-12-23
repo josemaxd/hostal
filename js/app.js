@@ -44,9 +44,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (telHref) setHref("btnLlamar", telHref);
     else colLlamar.remove();
   }
-  if (btnQuickLlamar) {
-    if (telHref) btnQuickLlamar.href = telHref;
-    else btnQuickLlamar.remove();
+  const btnQuienesLlamar = document.getElementById("btnQuienesLlamar");
+  if (btnQuienesLlamar) {
+    if (telHref) btnQuienesLlamar.href = telHref;
+    else btnQuienesLlamar.remove();
   }
 
   const colEmail = document.getElementById("colEmail");
@@ -83,7 +84,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       pill.classList.toggle("abierto", abierto);
       pill.classList.toggle("cerrado", !abierto);
       document.getElementById("estadoTexto").textContent = HOSTAL.recepcion24h
-        ? "Recepción abierta las 24 horas"
+        ? "Recepción 24 horas"
         : abierto ? "Recepción abierta ahora" : "Recepción cerrada ahora";
     }
   }
@@ -368,7 +369,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const hab = document.getElementById("artHab").value.trim();
       const nombre = document.getElementById("artNombre").value.trim();
       const mensaje =
-`Hola recepción de ${HOSTAL.nombre}, solicito artículos para mi habitación:
+        `Hola recepción de ${HOSTAL.nombre}, solicito artículos para mi habitación:
 
 *Habitación:* ${hab}
 *Huésped:* ${nombre}${elegidos.length ? `\n*Artículos:*\n- ${elegidos.join("\n- ")}` : ""}${notas ? `\n*Detalle adicional:* ${notas}` : ""}
@@ -408,6 +409,59 @@ Muchas gracias.`;
     });
   }
 
+  // ---------- 5g. Quiénes somos, Valoración y Membresía ----------
+  const quienesEl = document.getElementById("textoQuienesSomos");
+  if (quienesEl) quienesEl.textContent = HOSTAL.quienesSomos || "";
+
+  const listaMembresia = document.getElementById("listaMembresia");
+  if (listaMembresia) {
+    listaMembresia.innerHTML = (HOSTAL.membresiaBeneficios || []).map(b => `<li>${esc(b)}</li>`).join("");
+  }
+
+  const formValoracion = document.getElementById("formValoracion");
+  if (formValoracion) {
+    formValoracion.addEventListener("submit", e => {
+      e.preventDefault();
+      const estrellas = formValoracion.querySelector('input[name="valEstrellas"]:checked')?.value || "5";
+      const limpieza = document.getElementById("valLimpieza").value;
+      const atencion = document.getElementById("valAtencion").value;
+      const comentario = document.getElementById("valComentario").value.trim();
+
+      const mensaje =
+`Hola ${HOSTAL.nombre}, dejo mi valoración de estadía:
+
+*Calificación:* ${estrellas}/5 estrellas
+*Limpieza:* ${limpieza}
+*Atención:* ${atencion}${comentario ? `\n*Sugerencia:* ${comentario}` : ""}
+
+¡Gracias!`;
+
+      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    });
+  }
+
+  const formMembresia = document.getElementById("formMembresia");
+  if (formMembresia) {
+    formMembresia.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!formMembresia.checkValidity()) {
+        formMembresia.classList.add("was-validated");
+        return;
+      }
+      const nombre = document.getElementById("memNombre").value.trim();
+      const telefono = document.getElementById("memTelefono").value.trim();
+      const mensaje =
+`Hola ${HOSTAL.nombre}, quisiera registrarme en la membresía de cliente frecuente:
+
+*Nombre:* ${nombre}
+*Celular:* ${telefono}
+
+Gracias.`;
+
+      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    });
+  }
+
   // ---------- 5d. Reseñas de huéspedes ----------
   const seccionResenas = document.getElementById("seccionResenas");
   const listaResenas = document.getElementById("listaResenas");
@@ -430,7 +484,7 @@ Muchas gracias.`;
       const estrellasHtml = n => {
         const llenas = Math.max(0, Math.min(5, Number(n) || 5));
         return '<i class="bi bi-star-fill"></i>'.repeat(llenas) +
-               '<i class="bi bi-star"></i>'.repeat(5 - llenas);
+          '<i class="bi bi-star"></i>'.repeat(5 - llenas);
       };
 
       listaResenas.innerHTML = resenas.map(r => `
@@ -589,7 +643,7 @@ Muchas gracias.`;
       : `*Modalidad:* Por noche (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"})\n*Llegada:* ${formatoFecha(llegada.value)}\n*Salida:* ${formatoFecha(salida.value)}`;
 
     const mensaje =
-`Hola, quisiera solicitar una reserva en ${HOSTAL.nombre}:
+      `Hola, quisiera solicitar una reserva en ${HOSTAL.nombre}:
 
 *Nombre:* ${nombre}
 *Celular:* ${telefono}

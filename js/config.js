@@ -16,6 +16,13 @@ const HOSTAL = {
   checkin: "Las 24 H",
   checkout: "Las 24 H",
 
+  quienesSomos: "En Hostal Princess te ofrecemos habitaciones cómodas, limpias y seguras en el corazón de Tacna. Contamos con atención las 24 horas para viajeros, parejas y familias que buscan tranquilidad y buena ubicación.",
+  membresiaBeneficios: [
+    "10% de descuento desde tu tercera estadía.",
+    "Check-in prioritario y salida flexible según disponibilidad.",
+    "Promociones exclusivas por WhatsApp en fechas especiales."
+  ],
+
   // EJEMPLO para el boceto: cambiar por los datos reales.
   wifiRed: "Hostal_Princess",
   wifiClave: "princess2026",
