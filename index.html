@@ -461,7 +461,8 @@
               </div>
               <div class="col-12 col-sm-5">
                 <label for="rTelefono" class="form-label">Celular / WhatsApp</label>
-                <input type="tel" class="form-control" id="rTelefono" placeholder="999 999 999" required>
+                <input type="tel" inputmode="numeric" minlength="9" maxlength="9" pattern="\d{9}" class="form-control" id="rTelefono" placeholder="9 dígitos" required>
+                <div class="invalid-feedback">Ingresa 9 dígitos.</div>
               </div>
             </div>
 

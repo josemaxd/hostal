@@ -587,6 +587,12 @@ Gracias.`;
   const modoHoras = document.getElementById("rModoHoras");
   const resumen = document.getElementById("resumenReserva");
   const btnEnviar = document.getElementById("btnEnviarReserva");
+  const telReservaEl = document.getElementById("rTelefono");
+  if (telReservaEl) {
+    telReservaEl.addEventListener("input", () => {
+      telReservaEl.value = telReservaEl.value.replace(/\D/g, "").slice(0, 9);
+    });
+  }
 
   const _d = new Date();
   const hoy = `${_d.getFullYear()}-${pad(_d.getMonth() + 1)}-${pad(_d.getDate())}`;  // fecha local, no UTC
