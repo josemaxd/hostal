@@ -541,8 +541,8 @@ Gracias.`;
     });
   }
 
-  // ---------- 5h. Anuncio / Notificación emergente ----------
-  if (HOSTAL.anuncio && HOSTAL.anuncio.activo) {
+  // ---------- 5h. Anuncio / Notificación emergente (solo en Inicio) ----------
+  if (document.getElementById("panelAccesos") && HOSTAL.anuncio && HOSTAL.anuncio.activo) {
     const { titulo, descripcion, imagen, hasta } = HOSTAL.anuncio;
     const vigente = !hasta || new Date(hasta) > new Date();
     const tieneContenido = Boolean(titulo || descripcion || imagen);
