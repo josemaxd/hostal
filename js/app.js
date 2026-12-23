@@ -681,7 +681,27 @@ Gracias.`;
     actualizarResumen();
   }
 
+  const grupoPersonaExtra = document.getElementById("grupoPersonaExtra");
+  const personaExtraEl = document.getElementById("rPersonaExtra");
+  const huespedesEl = document.getElementById("rHuespedes");
+
+  function esIndividual(hab) {
+    return Boolean(hab && (hab.capacidad === 1 || /individual/i.test(hab.nombre)));
+  }
+
+  function actualizarOpcionesTipo() {
+    const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
+    const mostrarExtra = esIndividual(hab);
+    if (grupoPersonaExtra) grupoPersonaExtra.classList.toggle("d-none", !mostrarExtra);
+    if (!mostrarExtra && personaExtraEl) personaExtraEl.checked = false;
+    if (huespedesEl && mostrarExtra) {
+      huespedesEl.value = personaExtraEl && personaExtraEl.checked ? "2" : "1";
+    }
+  }
+  actualizarOpcionesTipo();
+
   function actualizarResumen() {
+    actualizarOpcionesTipo();
     const rango = calcularRangoReserva();
     if (!rango) {
       resumen.classList.add("d-none");
@@ -690,13 +710,15 @@ Gracias.`;
     }
 
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
+    const conPersonaExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
     let texto = "";
     if (rango.modo === "horas") {
       texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 m. · Salida 11:00 p. m.`;
       if (hab && hab.precio) {
-        const extraEarly = rango.early ? hab.precio * 0.5 : 0;
-        const extraLate = rango.late ? hab.precio * 0.5 : 0;
-        const totalEst = hab.precio + extraEarly + extraLate;
+        let totalEst = hab.precio;
+        if (rango.early) totalEst += hab.precio * 0.5;
+        if (rango.late) totalEst += hab.precio * 0.5;
+        if (conPersonaExtra) totalEst *= 1.5;
         texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
       } else {
         texto += " · Precio por confirmar";
@@ -706,10 +728,15 @@ Gracias.`;
     } else {
       texto = `<i class="bi bi-moon-stars"></i> ${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}`;
       if (hab && hab.precio) {
-        texto += ` · Total estimado: <strong>S/ ${hab.precio * rango.unidades}</strong>`;
+        let totalEst = hab.precio * rango.unidades;
+        if (conPersonaExtra) totalEst *= 1.5;
+        texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
       } else {
         texto += " · Precio por confirmar";
       }
+    }
+    if (conPersonaExtra) {
+      texto += `<div class="small mt-1">+ 1 persona adicional (+50% del monto)</div>`;
     }
 
     resumen.innerHTML = texto;
@@ -724,6 +751,7 @@ Gracias.`;
   });
   salida.addEventListener("change", actualizarResumen);
   select.addEventListener("change", actualizarResumen);
+  if (personaExtraEl) personaExtraEl.addEventListener("change", actualizarResumen);
   if (modoNoche) modoNoche.addEventListener("change", alternarModo);
   if (modoHoras) modoHoras.addEventListener("change", alternarModo);
   if (fechaHoras) fechaHoras.addEventListener("change", actualizarResumen);
@@ -750,9 +778,13 @@ Gracias.`;
     if (reservaError) reservaError.classList.add("d-none");
 
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
-    const total = rango.modo === "horas"
+    const conPersonaExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
+    let total = rango.modo === "horas"
       ? (hab && hab.precio ? hab.precio + (rango.early ? hab.precio * 0.5 : 0) + (rango.late ? hab.precio * 0.5 : 0) : null)
       : (hab && hab.precio ? hab.precio * rango.unidades : null);
+    if (total !== null && conPersonaExtra) {
+      total *= 1.5;
+    }
 
     const nombre = document.getElementById("rNombre").value.trim();
     const telefono = document.getElementById("rTelefono").value.trim();
@@ -768,7 +800,7 @@ Gracias.`;
 
 *Nombre:* ${nombre}
 *Celular:* ${telefono}
-*Habitación:* ${select.value}
+*Habitación:* ${select.value}${conPersonaExtra ? " (+1 persona adicional, +50%)" : ""}
 ${detalleTiempo}
 *Huéspedes:* ${huespedes}${total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
 
