@@ -303,8 +303,7 @@ const HOSTAL = {
       precio: 180,
       precioHora: null,
       fotos: [
-        "hostal/Habitacion-Familiar-Standard.webp",
-        "hostal/3d8931e9-d749-4bc5-8429-8f169d989e7e.avif"
+        "hostal/triple-familiar-1.jpg"
       ],
       icono: "bi-house-heart"
     },
