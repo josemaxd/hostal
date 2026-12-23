@@ -13,8 +13,8 @@ const HOSTAL = {
   recepcionInicio: 8,
   recepcionFin: 22,
 
-  checkin: "Las 24 H",
-  checkout: "Las 24 H",
+  checkin: "12:00 p. m.",
+  checkout: "11:00 p. m.",
 
   quienesSomos: {
     razonSocial: "INVERSIONES ABI S.A.C.",
