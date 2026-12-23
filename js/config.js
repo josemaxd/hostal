@@ -196,7 +196,7 @@ const HOSTAL = {
     "Frazada adicional",
     "Papel higiénico",
     "Jabón / Shampoo",
-    "Botella de agua",
+    "Secadora de pelo",
     "Plancha de ropa",
     "Revisión de TV / WiFi"
   ],
