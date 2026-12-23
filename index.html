@@ -138,7 +138,7 @@
             <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
               <span class="fw-semibold small">Seguridad</span>
               <div class="btn-group btn-group-sm" role="group" aria-label="Seguridad">
-                <input type="radio" class="btn-check" name="valSeguridad" id="valSegOk" value="😊 Bien" checked>
+                <input type="radio" class="btn-check" name="valSeguridad" id="valSegOk" value="😊 Bien" required>
                 <label class="btn btn-outline-success" for="valSegOk">😊 Bien</label>
                 <input type="radio" class="btn-check" name="valSeguridad" id="valSegMal" value="😞 Por mejorar">
                 <label class="btn btn-outline-danger" for="valSegMal">😞 Mal</label>
@@ -148,7 +148,7 @@
             <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
               <span class="fw-semibold small">Limpieza</span>
               <div class="btn-group btn-group-sm" role="group" aria-label="Limpieza">
-                <input type="radio" class="btn-check" name="valLimpieza" id="valLimpOk" value="😊 Bien" checked>
+                <input type="radio" class="btn-check" name="valLimpieza" id="valLimpOk" value="😊 Bien" required>
                 <label class="btn btn-outline-success" for="valLimpOk">😊 Bien</label>
                 <input type="radio" class="btn-check" name="valLimpieza" id="valLimpMal" value="😞 Por mejorar">
                 <label class="btn btn-outline-danger" for="valLimpMal">😞 Mal</label>
@@ -159,23 +159,24 @@
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="fw-semibold small">Recepción</span>
                 <div class="btn-group btn-group-sm" role="group" aria-label="Recepción">
-                  <input type="radio" class="btn-check" name="valRecepcion" id="valRecOk" value="😊 Bien" checked>
+                  <input type="radio" class="btn-check" name="valRecepcion" id="valRecOk" value="😊 Bien" required>
                   <label class="btn btn-outline-success" for="valRecOk">😊 Bien</label>
                   <input type="radio" class="btn-check" name="valRecepcion" id="valRecMal" value="😞 Por mejorar">
                   <label class="btn btn-outline-danger" for="valRecMal">😞 Mal</label>
                 </div>
               </div>
-              <select class="form-select form-select-sm" id="valTurno" aria-label="Turno de atención en recepción">
-                <option value="Turno mañana">Atendido en: Turno mañana</option>
-                <option value="Turno tarde">Atendido en: Turno tarde</option>
-                <option value="Turno noche">Atendido en: Turno noche</option>
+              <select class="form-select form-select-sm" id="valTurno" aria-label="Turno de atención en recepción" required>
+                <option value="" selected disabled>Selecciona el turno de atención...</option>
+                <option value="Turno mañana">Turno mañana</option>
+                <option value="Turno tarde">Turno tarde</option>
+                <option value="Turno noche">Turno noche</option>
               </select>
             </div>
 
             <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
               <span class="fw-semibold small">Desayuno</span>
               <div class="btn-group btn-group-sm" role="group" aria-label="Desayuno">
-                <input type="radio" class="btn-check" name="valDesayuno" id="valDesOk" value="😊 Bien" checked>
+                <input type="radio" class="btn-check" name="valDesayuno" id="valDesOk" value="😊 Bien" required>
                 <label class="btn btn-outline-success" for="valDesOk">😊 Bien</label>
                 <input type="radio" class="btn-check" name="valDesayuno" id="valDesMal" value="😞 Por mejorar">
                 <label class="btn btn-outline-danger" for="valDesMal">😞 Mal</label>
@@ -185,7 +186,7 @@
             <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
               <span class="fw-semibold small">Red internet</span>
               <div class="btn-group btn-group-sm" role="group" aria-label="Red internet">
-                <input type="radio" class="btn-check" name="valInternet" id="valIntOk" value="😊 Bien" checked>
+                <input type="radio" class="btn-check" name="valInternet" id="valIntOk" value="😊 Bien" required>
                 <label class="btn btn-outline-success" for="valIntOk">😊 Bien</label>
                 <input type="radio" class="btn-check" name="valInternet" id="valIntMal" value="😞 Por mejorar">
                 <label class="btn btn-outline-danger" for="valIntMal">😞 Mal</label>
@@ -196,6 +197,7 @@
               <label for="valComentario" class="form-label">Otros comentarios</label>
               <textarea class="form-control" id="valComentario" rows="2" placeholder="Cuéntanos algún detalle adicional (opcional)"></textarea>
             </div>
+            <div id="valError" class="text-danger small d-none">Por favor marca todas las opciones y selecciona el turno de recepción.</div>
           </div>
           <div class="modal-footer">
             <button type="submit" class="btn btn-wa w-100 btn-lg">

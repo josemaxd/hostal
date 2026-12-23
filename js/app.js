@@ -450,13 +450,22 @@ Muchas gracias.`;
   if (formValoracion) {
     formValoracion.addEventListener("submit", e => {
       e.preventDefault();
-      const valDe = name => formValoracion.querySelector(`input[name="${name}"]:checked`)?.value || "😊 Bien";
+      const valError = document.getElementById("valError");
+      const valDe = name => formValoracion.querySelector(`input[name="${name}"]:checked`)?.value || "";
       const seguridad = valDe("valSeguridad");
       const limpieza = valDe("valLimpieza");
       const recepcion = valDe("valRecepcion");
       const turno = document.getElementById("valTurno").value;
       const desayuno = valDe("valDesayuno");
       const internet = valDe("valInternet");
+
+      if (!seguridad || !limpieza || !recepcion || !turno || !desayuno || !internet) {
+        if (valError) valError.classList.remove("d-none");
+        formValoracion.classList.add("was-validated");
+        return;
+      }
+      if (valError) valError.classList.add("d-none");
+
       const comentario = document.getElementById("valComentario").value.trim();
 
       const mensaje =
