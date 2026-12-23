@@ -332,8 +332,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     return sec && arr && arr.length;
   };
 
-  if (quitarSiVacio("seccionServicios", HOSTAL.servicios)) {
-    document.getElementById("listaServicios").innerHTML = HOSTAL.servicios.map(x =>
+  const listaServicios = document.getElementById("listaServicios");
+  if (listaServicios) {
+    listaServicios.innerHTML = (HOSTAL.servicios || []).map(x =>
       `<div class="service-item"><i class="bi ${esc(x.icono || "bi-check2")}"></i><span>${esc(x.nombre)}</span></div>`).join("");
   }
 
