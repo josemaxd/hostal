@@ -229,8 +229,9 @@ const HOSTAL = {
       precio: 100,
       precioHora: null,
       fotos: [
-        "hostal/images (10).jpg",
-        "hostal/images (11).jpg"
+        "hostal/doble-2.jpg",
+        "hostal/doble-3.jpg",
+        "hostal/doble-1.jpg"
       ],
       icono: "bi-people"
     },
