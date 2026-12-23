@@ -61,8 +61,8 @@ const HOSTAL = {
     },
     {
       nombre: "TikTok",
-      usuario: "@hostalprincess",
-      url: "https://tiktok.com/@hostalprincess",
+      usuario: "@princesshostal",
+      url: "https://tiktok.com/@princesshostal",
       icono: "bi-tiktok",
       clase: "social-tt"
     }
@@ -209,9 +209,9 @@ const HOSTAL = {
       capacidad: 1,
       cama: "1 cama de 2 plazas",
       descripcion: "Confort y tranquilidad para 01 viajero, cuenta con cómoda cama de 2 plazas.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 50,
-      precioHora: 15,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 70,
+      precioHora: null,
       fotos: [
         "hostal/Habitacion-simple-1.webp",
         "hostal/images.jpg",
@@ -224,9 +224,9 @@ const HOSTAL = {
       capacidad: 2,
       cama: "2 camas de 1.5 plazas",
       descripcion: "Dos camas separadas, perfecta para amigos, familiares o compañeros de viaje.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 80,
-      precioHora: 20,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 100,
+      precioHora: null,
       fotos: [
         "hostal/images (10).jpg",
         "hostal/images (11).jpg"
@@ -238,9 +238,9 @@ const HOSTAL = {
       capacidad: 2,
       cama: "1 cama de 2 plazas",
       descripcion: "Cama matrimonial amplia, diseñada para parejas que buscan descanso y comodidad.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 70,
-      precioHora: 20,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 100,
+      precioHora: null,
       fotos: [
         "hostal/546028886.jpg",
         "hostal/images (1).jpg",
@@ -254,9 +254,9 @@ const HOSTAL = {
       capacidad: 2,
       cama: "1 cama de 2.5 plazas",
       descripcion: "Amplia suite matrimonial con cama de 2.5 plazas, diseñada para una estadía superior.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 90,
-      precioHora: 25,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 120,
+      precioHora: null,
       fotos: [
         "hostal/images (6).jpg",
         "hostal/images (7).jpg",
@@ -269,9 +269,9 @@ const HOSTAL = {
       capacidad: 3,
       cama: "1 cama de 2 plazas y 1 cama de 1.5 plazas",
       descripcion: "Ideal para 3 personas o familias pequeñas, con una cama de 2 plazas y una de plaza y media.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 100,
-      precioHora: 25,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 135,
+      precioHora: null,
       fotos: [
         "hostal/Habitacion-Familiar-Standard.webp",
         "hostal/images (9).jpg"
@@ -283,9 +283,9 @@ const HOSTAL = {
       capacidad: 3,
       cama: "3 camas de 1.5 plazas",
       descripcion: "Tres camas de plaza y media en un ambiente cómodo y funcional para compañeros o amigos.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 110,
-      precioHora: 25,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 135,
+      precioHora: null,
       fotos: [
         "hostal/images (9).jpg",
         "hostal/3d8931e9-d749-4bc5-8429-8f169d989e7e.avif"
@@ -297,9 +297,9 @@ const HOSTAL = {
       capacidad: 4,
       cama: "1 cama de 2 plazas y 2 camas de 1.5 plazas",
       descripcion: "Habitación espaciosa para 4 personas con una cama de 2 plazas y dos de plaza y media.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 130,
-      precioHora: 30,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 180,
+      precioHora: null,
       fotos: [
         "hostal/Habitacion-Familiar-Standard.webp",
         "hostal/3d8931e9-d749-4bc5-8429-8f169d989e7e.avif"
@@ -311,9 +311,9 @@ const HOSTAL = {
       capacidad: 4,
       cama: "4 camas de 1.5 plazas",
       descripcion: "Cuatro camas de plaza y media, ideal para grupos de amigos o delegaciones.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 135,
-      precioHora: 30,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 180,
+      precioHora: null,
       fotos: [
         "hostal/images (10).jpg",
         "hostal/images (11).jpg"
@@ -325,9 +325,9 @@ const HOSTAL = {
       capacidad: 5,
       cama: "1 cama de 2 plazas y 3 camas de 1.5 plazas",
       descripcion: "Nuestra habitación más amplia para 5 personas, con una cama de 2 plazas y tres de plaza y media.",
-      amenidades: ["Desayuno", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
-      precio: 160,
-      precioHora: 35,
+      amenidades: ["Cafetería 7:30–9:00 AM", "TV Smart (Netflix / Disney+)", "Estacionamiento", "Internet WiFi", "Agua caliente 24h", "Caja de seguridad", "Seguridad", "Frigobar"],
+      precio: 225,
+      precioHora: null,
       fotos: [
         "hostal/Habitacion-Familiar-Standard.webp",
         "hostal/images (9).jpg",
