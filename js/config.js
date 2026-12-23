@@ -31,8 +31,11 @@ const HOSTAL = {
     ]
   },
   membresiaBeneficios: [
-    "30% de descuento en la tercera visita.",
-    "50% de descuento en la quinta visita."
+    "1.ª visita en el año: 10% de descuento en alojamiento.",
+    "2.ª visita en el año: 10% de descuento en alojamiento.",
+    "3.ª visita en el año: 10% de descuento en alojamiento.",
+    "4.ª visita en el año: 15% de descuento en alojamiento.",
+    "5.ª visita en el año: 20% de descuento en alojamiento."
   ],
 
   // EJEMPLO para el boceto: cambiar por los datos reales.
