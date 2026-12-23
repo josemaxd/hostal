@@ -5,7 +5,7 @@ const HOSTAL = {
   zonaHoraria: "America/Lima",
   direccion: "Hostal Princess - Av. Gregorio Albarracín 205",
   ciudad: "Tacna, Perú",
-  mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=-18.0135365,-70.2457962",
+  mapsUrl: "https://maps.app.goo.gl/T3QEXTpTPEBCmHwr7",
 
   // Horario de recepción en formato 24 h (ej. 8 = 8:00, 22 = 22:00).
   // Valores TEMPORALES: cámbialos cuando el dueño confirme el horario real.
