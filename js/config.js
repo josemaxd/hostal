@@ -1,10 +1,10 @@
 // Aquí se cambian los datos del hostal. No hace falta tocar nada más.
 const HOSTAL = {
-  nombre: "Hostal Princess",
+  nombre: "PRINCESS Hostal ⭐⭐⭐",
   whatsapp: "51930499050",              // código de país + número, sin + ni espacios
   whatsappArticulos: "51926456604",     // exclusivo para "Pedir a habitación"
   zonaHoraria: "America/Lima",
-  direccion: "Hostal Princess - Av. Gregorio Albarracín 205",
+  direccion: "PRINCESS Hostal ⭐⭐⭐ - Av. Gregorio Albarracín 205",
   ciudad: "Tacna, Perú",
   mapsUrl: "https://maps.app.goo.gl/T3QEXTpTPEBCmHwr7",
 
@@ -19,7 +19,7 @@ const HOSTAL = {
 
   quienesSomos: {
     razonSocial: "INVERSIONES ABI S.A.C.",
-    marca: "PRINCESS HOSTAL ★★★",
+    marca: "PRINCESS Hostal ⭐⭐⭐",
     vision: "Alcanzar el reconocimiento y preferencia de los clientes como el mejor establecimiento especializado de Tacna, en brindar un servicio personalizado y lo mejor de la hospitalidad peruana.",
     mision: "Estamos comprometidos en brindar un servicio personalizado, que cumpla plenamente con los requerimientos y expectativas de las personas que viajan a Tacna por salud, negocio o placer, y donde los huéspedes reciban un trato sincero y cálido con sensación de hogar.",
     valores: "HONRADEZ – RESPONSABILIDAD – RESPETO – CALIDEZ",
@@ -55,7 +55,7 @@ const HOSTAL = {
     },
     {
       nombre: "Facebook",
-      usuario: "Hostal Princess",
+      usuario: "PRINCESS Hostal ⭐⭐⭐",
       url: "https://facebook.com/hostalprincess",
       icono: "bi-facebook",
       clase: "social-fb"
