@@ -177,9 +177,10 @@
                 </label>
                 <label class="item-check" for="rLateCheckout">
                   <input type="checkbox" id="rLateCheckout">
-                  <span>Late check-out</span>
+                  <span>Late check-out <strong class="text-granate">(50% adicional)</strong></span>
                 </label>
               </div>
+              <small class="d-block text-muted mt-1"><i class="bi bi-exclamation-circle"></i> El ingreso anticipado y el late check-out están sujetos a disponibilidad.</small>
             </div>
 
             <div class="mb-3">
@@ -193,6 +194,9 @@
             </div>
 
             <div class="resumen d-none" id="resumenReserva"></div>
+            <div id="reservaError" class="alert alert-danger py-2 small mt-2 mb-0 d-none">
+              <i class="bi bi-exclamation-triangle-fill"></i> Por favor completa todos los campos obligatorios (celular de 9 dígitos).
+            </div>
           </div>
 
           <div class="modal-footer">

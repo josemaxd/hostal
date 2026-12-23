@@ -656,13 +656,14 @@ Gracias.`;
       texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 m. · Salida 11:00 p. m.`;
       if (hab && hab.precio) {
         const extraEarly = rango.early ? hab.precio * 0.5 : 0;
-        const totalEst = hab.precio + extraEarly;
+        const extraLate = rango.late ? hab.precio * 0.5 : 0;
+        const totalEst = hab.precio + extraEarly + extraLate;
         texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
       } else {
         texto += " · Precio por confirmar";
       }
       if (rango.early) texto += `<div class="small mt-1">+ Ingreso anticipado (50% adicional)</div>`;
-      if (rango.late) texto += `<div class="small">+ Late check-out solicitado</div>`;
+      if (rango.late) texto += `<div class="small">+ Late check-out (50% adicional)</div>`;
     } else {
       texto = `<i class="bi bi-moon-stars"></i> ${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}`;
       if (hab && hab.precio) {
@@ -701,14 +702,17 @@ Gracias.`;
       salida.setCustomValidity("");
     }
 
+    const reservaError = document.getElementById("reservaError");
     if (!form.checkValidity() || !rango) {
       form.classList.add("was-validated");
+      if (reservaError) reservaError.classList.remove("d-none");
       return;
     }
+    if (reservaError) reservaError.classList.add("d-none");
 
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
     const total = rango.modo === "horas"
-      ? (hab && hab.precio ? hab.precio + (rango.early ? hab.precio * 0.5 : 0) : null)
+      ? (hab && hab.precio ? hab.precio + (rango.early ? hab.precio * 0.5 : 0) + (rango.late ? hab.precio * 0.5 : 0) : null)
       : (hab && hab.precio ? hab.precio * rango.unidades : null);
 
     const nombre = document.getElementById("rNombre").value.trim();
@@ -717,7 +721,7 @@ Gracias.`;
     const notas = document.getElementById("rNotas").value.trim();
 
     const detalleTiempo = rango.modo === "horas"
-      ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 m. · Salida 11:00 p. m.${rango.early ? "\n*Ingreso anticipado:* Sí (50% adicional)" : ""}${rango.late ? "\n*Late check-out:* Sí" : ""}`
+      ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 m. · Salida 11:00 p. m.${rango.early ? "\n*Ingreso anticipado:* Sí (50% adicional)" : ""}${rango.late ? "\n*Late check-out:* Sí (50% adicional)" : ""}`
       : `*Modalidad:* Por noche (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"})\n*Llegada:* ${formatoFecha(llegada.value)}\n*Salida:* ${formatoFecha(salida.value)}`;
 
     const mensaje =
