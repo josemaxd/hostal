@@ -686,7 +686,10 @@ Gracias.`;
 
   const grupoPersonaExtra = document.getElementById("grupoPersonaExtra");
   const personaExtraEl = document.getElementById("rPersonaExtra");
-  const huespedesEl = document.getElementById("rHuespedes");
+  const adultosEl = document.getElementById("rAdultos");
+  const ninosEl = document.getElementById("rNinos");
+  const grupoEdadesNinos = document.getElementById("grupoEdadesNinos");
+  const edadesNinosEl = document.getElementById("rEdadesNinos");
   const reglas = HOSTAL.reglasReserva || {};
   const earlyPct = reglas.earlyCheckinPct != null ? Number(reglas.earlyCheckinPct) : 50;
   const latePct = reglas.lateCheckoutPct != null ? Number(reglas.lateCheckoutPct) : 50;
@@ -708,11 +711,26 @@ Gracias.`;
     const mostrarExtra = esIndividual(hab);
     if (grupoPersonaExtra) grupoPersonaExtra.classList.toggle("d-none", !mostrarExtra);
     if (!mostrarExtra && personaExtraEl) personaExtraEl.checked = false;
-    if (huespedesEl && mostrarExtra) {
-      huespedesEl.value = personaExtraEl && personaExtraEl.checked ? "2" : "1";
+    if (adultosEl && mostrarExtra) {
+      const ninos = Number(ninosEl ? ninosEl.value : 0) || 0;
+      if (ninos === 0) {
+        adultosEl.value = personaExtraEl && personaExtraEl.checked ? "2" : "1";
+      }
     }
   }
   actualizarOpcionesTipo();
+
+  function actualizarEdadesNinos() {
+    const ninos = Number(ninosEl ? ninosEl.value : 0) || 0;
+    const hayNinos = ninos > 0;
+    if (grupoEdadesNinos) grupoEdadesNinos.classList.toggle("d-none", !hayNinos);
+    if (edadesNinosEl) {
+      edadesNinosEl.required = hayNinos;
+      if (!hayNinos) edadesNinosEl.value = "";
+    }
+  }
+  actualizarEdadesNinos();
+  if (ninosEl) ninosEl.addEventListener("input", actualizarEdadesNinos);
 
   function actualizarResumen() {
     actualizarOpcionesTipo();
@@ -802,7 +820,9 @@ Gracias.`;
 
     const nombre = document.getElementById("rNombre").value.trim();
     const telefono = document.getElementById("rTelefono").value.trim();
-    const huespedes = document.getElementById("rHuespedes").value;
+    const adultos = adultosEl ? adultosEl.value : "1";
+    const ninos = Number(ninosEl ? ninosEl.value : 0) || 0;
+    const edadesNinos = edadesNinosEl ? edadesNinosEl.value.trim() : "";
     const horaLlegadaTacnaEl = document.getElementById("rHoraLlegadaTacna");
     const horaLlegadaTacna = horaLlegadaTacnaEl ? horaLlegadaTacnaEl.value : "";
     const notas = document.getElementById("rNotas").value.trim();
@@ -811,6 +831,10 @@ Gracias.`;
       ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 m. · Salida 11:00 p. m.${rango.early ? `\n*Ingreso anticipado:* Sí (${earlyPct}% adicional)` : ""}${rango.late ? `\n*Late check-out:* Sí (${latePct}% adicional)` : ""}`
       : `*Modalidad:* Por noche (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"})\n*Llegada:* ${formatoFecha(llegada.value)}\n*Salida:* ${formatoFecha(salida.value)}`;
 
+    const detalleMenores = ninos > 0
+      ? `\n*Menores de 18 años:* ${ninos} (Edades: ${edadesNinos})`
+      : "\n*Menores de 18 años:* Ninguno";
+
     const mensaje =
       `Hola, quisiera solicitar una reserva en ${HOSTAL.nombre}:
 
@@ -818,7 +842,7 @@ Gracias.`;
 *Celular:* ${telefono}
 *Habitación:* ${select.value}${conPersonaExtra ? ` (+1 persona adicional, +${extraPct}%)` : ""}
 ${detalleTiempo}${horaLlegadaTacna ? `\n*Hora aprox. llegada a Tacna:* ${horaLlegadaTacna}` : ""}
-*Huéspedes:* ${huespedes}${total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
+*Adultos:* ${adultos}${detalleMenores}${total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
 
 ¿Tienen disponibilidad? Gracias.`;
 

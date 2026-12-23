@@ -195,15 +195,27 @@
             </div>
 
             <div class="row g-2 mb-3">
-              <div class="col-5">
-                <label for="rHuespedes" class="form-label">Huéspedes</label>
-                <input type="number" class="form-control" id="rHuespedes" min="1" max="10" value="1" required>
+              <div class="col-6">
+                <label for="rAdultos" class="form-label">Adultos</label>
+                <input type="number" class="form-control" id="rAdultos" min="1" max="10" value="1" required>
               </div>
-              <div class="col-7">
-                <label for="rHoraLlegadaTacna" class="form-label">Hora aprox. llegada a Tacna</label>
-                <input type="time" class="form-control" id="rHoraLlegadaTacna" required>
-                <div class="invalid-feedback">Indica tu hora aproximada de llegada.</div>
+              <div class="col-6">
+                <label for="rNinos" class="form-label">Niños / Menores (-18)</label>
+                <input type="number" class="form-control" id="rNinos" min="0" max="10" value="0" required>
               </div>
+            </div>
+
+            <div class="mb-3 d-none" id="grupoEdadesNinos">
+              <label for="rEdadesNinos" class="form-label">Edades de los menores</label>
+              <input type="text" class="form-control" id="rEdadesNinos" placeholder="Ej. 15 y 17 años">
+              <div class="invalid-feedback">Indica las edades de los menores.</div>
+              <small class="d-block text-muted mt-1"><i class="bi bi-info-circle"></i> Todo menor de 18 años debe ingresar con documento de identidad y autorización según la Ley N.° 30802.</small>
+            </div>
+
+            <div class="mb-3">
+              <label for="rHoraLlegadaTacna" class="form-label">Hora aprox. de llegada a Tacna</label>
+              <input type="time" class="form-control" id="rHoraLlegadaTacna" required>
+              <div class="invalid-feedback">Indica tu hora aproximada de llegada.</div>
             </div>
 
             <div class="mb-3">
