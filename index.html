@@ -130,51 +130,71 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title">Valoración de tu estadía</h2>
+          <h2 class="modal-title">Encuesta de satisfacción</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <form id="formValoracion" novalidate>
           <div class="modal-body">
-            <div class="mb-3">
-              <label class="form-label d-block">¿Cómo calificarías tu experiencia?</label>
-              <div class="btn-group w-100" role="group" aria-label="Calificación">
-                <input type="radio" class="btn-check" name="valEstrellas" id="val1" value="1">
-                <label class="btn btn-outline-granate" for="val1">1 ★</label>
-                <input type="radio" class="btn-check" name="valEstrellas" id="val2" value="2">
-                <label class="btn btn-outline-granate" for="val2">2 ★</label>
-                <input type="radio" class="btn-check" name="valEstrellas" id="val3" value="3">
-                <label class="btn btn-outline-granate" for="val3">3 ★</label>
-                <input type="radio" class="btn-check" name="valEstrellas" id="val4" value="4">
-                <label class="btn btn-outline-granate" for="val4">4 ★</label>
-                <input type="radio" class="btn-check" name="valEstrellas" id="val5" value="5" checked>
-                <label class="btn btn-outline-granate" for="val5">5 ★</label>
+            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+              <span class="fw-semibold small">Seguridad</span>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Seguridad">
+                <input type="radio" class="btn-check" name="valSeguridad" id="valSegOk" value="😊 Bien" checked>
+                <label class="btn btn-outline-success" for="valSegOk">😊 Bien</label>
+                <input type="radio" class="btn-check" name="valSeguridad" id="valSegMal" value="😞 Por mejorar">
+                <label class="btn btn-outline-danger" for="valSegMal">😞 Mal</label>
               </div>
             </div>
 
-            <div class="row g-2 mb-3">
-              <div class="col-6">
-                <label for="valLimpieza" class="form-label">Limpieza</label>
-                <select class="form-select" id="valLimpieza">
-                  <option value="Excelente" selected>Excelente</option>
-                  <option value="Buena">Buena</option>
-                  <option value="Regular">Regular</option>
-                  <option value="Por mejorar">Por mejorar</option>
-                </select>
+            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+              <span class="fw-semibold small">Limpieza</span>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Limpieza">
+                <input type="radio" class="btn-check" name="valLimpieza" id="valLimpOk" value="😊 Bien" checked>
+                <label class="btn btn-outline-success" for="valLimpOk">😊 Bien</label>
+                <input type="radio" class="btn-check" name="valLimpieza" id="valLimpMal" value="😞 Por mejorar">
+                <label class="btn btn-outline-danger" for="valLimpMal">😞 Mal</label>
               </div>
-              <div class="col-6">
-                <label for="valAtencion" class="form-label">Atención</label>
-                <select class="form-select" id="valAtencion">
-                  <option value="Excelente" selected>Excelente</option>
-                  <option value="Buena">Buena</option>
-                  <option value="Regular">Regular</option>
-                  <option value="Por mejorar">Por mejorar</option>
-                </select>
+            </div>
+
+            <div class="mb-2 pb-2 border-bottom">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold small">Recepción</span>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Recepción">
+                  <input type="radio" class="btn-check" name="valRecepcion" id="valRecOk" value="😊 Bien" checked>
+                  <label class="btn btn-outline-success" for="valRecOk">😊 Bien</label>
+                  <input type="radio" class="btn-check" name="valRecepcion" id="valRecMal" value="😞 Por mejorar">
+                  <label class="btn btn-outline-danger" for="valRecMal">😞 Mal</label>
+                </div>
+              </div>
+              <select class="form-select form-select-sm" id="valTurno" aria-label="Turno de atención en recepción">
+                <option value="Turno mañana">Atendido en: Turno mañana</option>
+                <option value="Turno tarde">Atendido en: Turno tarde</option>
+                <option value="Turno noche">Atendido en: Turno noche</option>
+              </select>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+              <span class="fw-semibold small">Desayuno</span>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Desayuno">
+                <input type="radio" class="btn-check" name="valDesayuno" id="valDesOk" value="😊 Bien" checked>
+                <label class="btn btn-outline-success" for="valDesOk">😊 Bien</label>
+                <input type="radio" class="btn-check" name="valDesayuno" id="valDesMal" value="😞 Por mejorar">
+                <label class="btn btn-outline-danger" for="valDesMal">😞 Mal</label>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+              <span class="fw-semibold small">Red internet</span>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Red internet">
+                <input type="radio" class="btn-check" name="valInternet" id="valIntOk" value="😊 Bien" checked>
+                <label class="btn btn-outline-success" for="valIntOk">😊 Bien</label>
+                <input type="radio" class="btn-check" name="valInternet" id="valIntMal" value="😞 Por mejorar">
+                <label class="btn btn-outline-danger" for="valIntMal">😞 Mal</label>
               </div>
             </div>
 
             <div class="mb-2">
-              <label for="valComentario" class="form-label">¿Alguna sugerencia? (opcional)</label>
-              <textarea class="form-control" id="valComentario" rows="2" placeholder="Cuéntanos qué te gustó o qué podemos mejorar"></textarea>
+              <label for="valComentario" class="form-label">Otros comentarios</label>
+              <textarea class="form-control" id="valComentario" rows="2" placeholder="Cuéntanos algún detalle adicional (opcional)"></textarea>
             </div>
           </div>
           <div class="modal-footer">

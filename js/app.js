@@ -450,17 +450,23 @@ Muchas gracias.`;
   if (formValoracion) {
     formValoracion.addEventListener("submit", e => {
       e.preventDefault();
-      const estrellas = formValoracion.querySelector('input[name="valEstrellas"]:checked')?.value || "5";
-      const limpieza = document.getElementById("valLimpieza").value;
-      const atencion = document.getElementById("valAtencion").value;
+      const valDe = name => formValoracion.querySelector(`input[name="${name}"]:checked`)?.value || "😊 Bien";
+      const seguridad = valDe("valSeguridad");
+      const limpieza = valDe("valLimpieza");
+      const recepcion = valDe("valRecepcion");
+      const turno = document.getElementById("valTurno").value;
+      const desayuno = valDe("valDesayuno");
+      const internet = valDe("valInternet");
       const comentario = document.getElementById("valComentario").value.trim();
 
       const mensaje =
-`Hola ${HOSTAL.nombre}, dejo mi valoración de estadía:
+`Hola ${HOSTAL.nombre}, envío mi encuesta de satisfacción:
 
-*Calificación:* ${estrellas}/5 estrellas
+*Seguridad:* ${seguridad}
 *Limpieza:* ${limpieza}
-*Atención:* ${atencion}${comentario ? `\n*Sugerencia:* ${comentario}` : ""}
+*Recepción:* ${recepcion} (${turno})
+*Desayuno:* ${desayuno}
+*Red internet:* ${internet}${comentario ? `\n*Otros comentarios:* ${comentario}` : ""}
 
 ¡Gracias!`;
 
