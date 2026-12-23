@@ -803,6 +803,8 @@ Gracias.`;
     const nombre = document.getElementById("rNombre").value.trim();
     const telefono = document.getElementById("rTelefono").value.trim();
     const huespedes = document.getElementById("rHuespedes").value;
+    const horaLlegadaTacnaEl = document.getElementById("rHoraLlegadaTacna");
+    const horaLlegadaTacna = horaLlegadaTacnaEl ? horaLlegadaTacnaEl.value : "";
     const notas = document.getElementById("rNotas").value.trim();
 
     const detalleTiempo = rango.modo === "horas"
@@ -815,7 +817,7 @@ Gracias.`;
 *Nombre:* ${nombre}
 *Celular:* ${telefono}
 *Habitación:* ${select.value}${conPersonaExtra ? ` (+1 persona adicional, +${extraPct}%)` : ""}
-${detalleTiempo}
+${detalleTiempo}${horaLlegadaTacna ? `\n*Hora aprox. llegada a Tacna:* ${horaLlegadaTacna}` : ""}
 *Huéspedes:* ${huespedes}${total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
 
 ¿Tienen disponibilidad? Gracias.`;

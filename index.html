@@ -86,7 +86,8 @@
     <footer class="footer">
       <strong data-text="nombre" class="d-block"></strong>
       <div class="small"><span data-text="direccion"></span> · <span data-text="ciudad"></span></div>
-      <div class="small">Reservas: <a id="btnFooterTel" class="text-decoration-none fw-semibold" data-text="telefono"></a></div>
+      <div class="small">Reservas: <a id="btnFooterTel" class="text-decoration-none fw-semibold"
+          data-text="telefono"></a></div>
     </footer>
   </main>
 
@@ -167,7 +168,8 @@
                   <label class="btn btn-outline-danger" for="valRecMal">😞 Mal</label>
                 </div>
               </div>
-              <select class="form-select form-select-sm" id="valTurno" aria-label="Turno de atención en recepción" required>
+              <select class="form-select form-select-sm" id="valTurno" aria-label="Turno de atención en recepción"
+                required>
                 <option value="" selected disabled>Selecciona el turno de atención...</option>
                 <option value="Turno mañana">Turno mañana</option>
                 <option value="Turno tarde">Turno tarde</option>
@@ -197,9 +199,11 @@
 
             <div class="mb-2">
               <label for="valComentario" class="form-label">Otros comentarios</label>
-              <textarea class="form-control" id="valComentario" rows="2" placeholder="Cuéntanos algún detalle adicional (opcional)"></textarea>
+              <textarea class="form-control" id="valComentario" rows="2"
+                placeholder="Cuéntanos algún detalle adicional (opcional)"></textarea>
             </div>
-            <div id="valError" class="text-danger small d-none">Por favor marca todas las opciones y selecciona el turno de recepción.</div>
+            <div id="valError" class="text-danger small d-none">Por favor marca todas las opciones y selecciona el turno
+              de recepción.</div>
           </div>
           <div class="modal-footer">
             <button type="submit" class="btn btn-wa w-100 btn-lg">
@@ -230,7 +234,8 @@
               </div>
               <div class="col-12 col-sm-5">
                 <label for="memDni" class="form-label">DNI</label>
-                <input type="text" inputmode="numeric" minlength="8" maxlength="8" pattern="\d{8}" class="form-control" id="memDni" placeholder="8 dígitos" required>
+                <input type="text" inputmode="numeric" minlength="8" maxlength="8" pattern="\d{8}" class="form-control"
+                  id="memDni" placeholder="8 dígitos" required>
                 <div class="invalid-feedback">Ingresa 8 dígitos.</div>
               </div>
             </div>
@@ -461,7 +466,8 @@
               </div>
               <div class="col-12 col-sm-5">
                 <label for="rTelefono" class="form-label">Celular / WhatsApp</label>
-                <input type="tel" inputmode="numeric" minlength="9" maxlength="9" pattern="\d{9}" class="form-control" id="rTelefono" placeholder="9 dígitos" required>
+                <input type="tel" inputmode="numeric" minlength="9" maxlength="9" pattern="\d{9}" class="form-control"
+                  id="rTelefono" placeholder="9 dígitos" required>
                 <div class="invalid-feedback">Ingresa 9 dígitos.</div>
               </div>
             </div>
@@ -472,7 +478,8 @@
               <div id="grupoPersonaExtra" class="mt-2">
                 <label class="item-check" for="rPersonaExtra">
                   <input type="checkbox" id="rPersonaExtra">
-                  <span>Agregar 1 persona adicional <strong class="text-granate" id="labelExtraPct">(+50% del monto)</strong></span>
+                  <span>Agregar 1 persona adicional <strong class="text-granate" id="labelExtraPct">(+50% del
+                      monto)</strong></span>
                 </label>
               </div>
             </div>
@@ -502,19 +509,28 @@
               <div class="d-flex flex-column gap-2">
                 <label class="item-check" for="rEarlyCheckin">
                   <input type="checkbox" id="rEarlyCheckin">
-                  <span>¿Desea ingresar antes? <strong class="text-granate" id="labelEarlyPct">(50% adicional)</strong></span>
+                  <span>¿Desea ingresar antes? <strong class="text-granate" id="labelEarlyPct">(50%
+                      adicional)</strong></span>
                 </label>
                 <label class="item-check" for="rLateCheckout">
                   <input type="checkbox" id="rLateCheckout">
                   <span>Late check-out <strong class="text-granate" id="labelLatePct">(50% adicional)</strong></span>
                 </label>
               </div>
-              <small class="d-block text-muted mt-1"><i class="bi bi-exclamation-circle"></i> El ingreso anticipado y el late check-out están sujetos a disponibilidad.</small>
+              <small class="d-block text-muted mt-1"><i class="bi bi-exclamation-circle"></i> El ingreso anticipado y el
+                late check-out están sujetos a disponibilidad.</small>
             </div>
 
-            <div class="mb-3">
-              <label for="rHuespedes" class="form-label">Número de huéspedes</label>
-              <input type="number" class="form-control" id="rHuespedes" min="1" max="10" value="1" required>
+            <div class="row g-2 mb-3">
+              <div class="col-5">
+                <label for="rHuespedes" class="form-label">Huéspedes</label>
+                <input type="number" class="form-control" id="rHuespedes" min="1" max="10" value="1" required>
+              </div>
+              <div class="col-7">
+                <label for="rHoraLlegadaTacna" class="form-label">Hora aprox. llegada a Tacna</label>
+                <input type="time" class="form-control" id="rHoraLlegadaTacna" required>
+                <div class="invalid-feedback">Indica tu hora aproximada de llegada.</div>
+              </div>
             </div>
 
             <div class="mb-3">
@@ -524,7 +540,8 @@
 
             <div class="resumen d-none" id="resumenReserva"></div>
             <div id="reservaError" class="alert alert-danger py-2 small mt-2 mb-0 d-none">
-              <i class="bi bi-exclamation-triangle-fill"></i> Por favor completa todos los campos obligatorios (celular de 9 dígitos).
+              <i class="bi bi-exclamation-triangle-fill"></i> Por favor completa todos los campos obligatorios (celular
+              de 9 dígitos).
             </div>
           </div>
 
