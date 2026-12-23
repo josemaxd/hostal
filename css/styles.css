@@ -25,7 +25,7 @@ body {
 .hero-banner {
   position: relative;
   width: 100%;
-  height: 155px;
+  height: 200px;
   background: transparent;
   overflow: hidden;
 }
@@ -33,18 +33,18 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../assets/img/logo.jpg") center center / contain no-repeat;
+  background: url("../assets/img/logo.jpg") center 48% / min(480px, 112%) auto no-repeat;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, #000 65%, transparent 100%);
+    linear-gradient(to bottom, #000 68%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, #000 65%, transparent 100%);
+    linear-gradient(to bottom, #000 68%, transparent 100%);
   mask-composite: intersect;
 }
 .hero-banner-compact {
-  height: 130px;
+  height: 165px;
 }
 .hero > .container {
   padding-top: .5rem;
@@ -383,20 +383,20 @@ body {
 /* ---------- PC ---------- */
 @media (min-width: 768px) {
   .hero { padding: 0 0 4.5rem; }
-  .hero-banner { height: 230px; }
+  .hero-banner { height: 270px; }
   .hero-banner::before {
-    background-size: min(1240px, 100%) auto;
-    background-position: center center;
+    background-size: min(760px, 100%) auto;
+    background-position: center 48%;
     -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-      linear-gradient(to bottom, #000 65%, transparent 100%);
+      linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, #000 68%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-      linear-gradient(to bottom, #000 65%, transparent 100%);
+      linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+      linear-gradient(to bottom, #000 68%, transparent 100%);
     mask-composite: intersect;
   }
-  .hero-banner-compact { height: 185px; }
+  .hero-banner-compact { height: 225px; }
   .hero-compact { padding: 0 0 4rem; }
   .app { max-width: 880px; }
   .card-soft { padding: 1.6rem; }
