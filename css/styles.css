@@ -17,10 +17,13 @@ body {
 
 /* ---------- HERO ---------- */
 .hero {
-  background: linear-gradient(160deg, var(--granate) 0%, var(--granate-oscuro) 100%);
+  background: #780810 url("../assets/img/logo.jpg") center 1.4rem / min(460px, 92%) auto no-repeat;
   color: #fff;
-  padding: 3rem 0 4.5rem;
+  padding: 13.2rem 0 4.2rem;
   text-align: center;
+}
+.hero-compact {
+  padding: 13rem 0 3.8rem;
 }
 .hero h1 {
   font-family: "Playfair Display", serif;
@@ -36,17 +39,6 @@ body {
   margin: 0;
 }
 .hero-sub { opacity: .85; font-size: .95rem; margin: 0 0 1.1rem; }
-.hero-logo {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 170px;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-  border: 1px solid rgba(233, 207, 133, .45);
-  box-shadow: 0 8px 22px rgba(45, 10, 16, .35);
-}
 
 /* Estado de recepción */
 .status-pill {
@@ -190,12 +182,22 @@ body {
 
 /* ---------- FOOTER ---------- */
 .footer {
+  background: #780810;
+  color: rgba(255, 255, 255, .92);
   text-align: center;
-  color: var(--texto-suave);
-  font-size: .8rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
+  font-size: .85rem;
+  border-radius: 20px;
+  padding: 1.25rem 1rem;
+  margin-top: .5rem;
+  box-shadow: 0 8px 24px rgba(120, 8, 16, .22);
 }
+.footer strong {
+  color: var(--amarillo);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: .25rem;
+}
+.footer a { color: var(--amarillo); }
 
 /* ---------- BOTÓN FLOTANTE WHATSAPP + REDES (SPEED DIAL) ---------- */
 .fab-stack {
@@ -353,7 +355,14 @@ body {
 
 /* ---------- PC ---------- */
 @media (min-width: 768px) {
-  .hero { padding: 4rem 0 5.5rem; }
+  .hero {
+    background-position: center 1.8rem;
+    background-size: min(520px, 90%) auto;
+    padding: 16rem 0 5rem;
+  }
+  .hero-compact {
+    padding: 15.5rem 0 4.2rem;
+  }
   .app { max-width: 880px; }
   .card-soft { padding: 1.6rem; }
 }
