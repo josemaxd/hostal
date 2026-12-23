@@ -456,11 +456,17 @@ Muchas gracias.`;
 
       listaAdicionales.innerHTML = filtrados.map(item => {
         const qty = cantidadesAdi[item.idx] || 0;
+        const thumb = item.imagen
+          ? `<img src="${esc(item.imagen)}" alt="${esc(item.nombre)}" class="rounded-3 flex-shrink-0" style="width:46px;height:46px;object-fit:cover;">`
+          : `<div class="rounded-3 flex-shrink-0 d-grid place-items-center bg-light text-muted border" style="width:46px;height:46px;display:grid;place-items:center;"><i class="bi bi-bag"></i></div>`;
         return `
           <div class="d-flex justify-content-between align-items-center gap-2 p-2 rounded-3 bg-white border">
-            <div>
-              <div class="fw-semibold small">${esc(item.nombre)}</div>
-              <div class="text-muted" style="font-size:.76rem">${esc(item.categoria)} · <strong class="text-granate">S/ ${Number(item.precio).toFixed(2)}</strong></div>
+            <div class="d-flex align-items-center gap-2 min-w-0">
+              ${thumb}
+              <div class="min-w-0">
+                <div class="fw-semibold small text-truncate">${esc(item.nombre)}</div>
+                <div class="text-muted" style="font-size:.76rem">${esc(item.categoria)} · <strong class="text-granate">S/ ${Number(item.precio).toFixed(2)}</strong></div>
+              </div>
             </div>
             <div class="d-flex align-items-center gap-1 flex-shrink-0">
               <button type="button" class="btn btn-light-card btn-sm px-2 py-1" data-adi-dec="${item.idx}" aria-label="Quitar">−</button>
