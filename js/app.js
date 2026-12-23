@@ -491,8 +491,9 @@ Muchas gracias.`;
     const cardMemDni = document.getElementById("cardMemDni");
 
     const actualizarTarjetaMem = () => {
+      memDniEl.value = memDniEl.value.replace(/\D/g, "").slice(0, 8);
       if (cardMemNombre) cardMemNombre.textContent = memNombreEl.value.trim() || "Huésped frecuente";
-      if (cardMemDni) cardMemDni.textContent = memDniEl.value.trim() || "--------";
+      if (cardMemDni) cardMemDni.textContent = memDniEl.value || "--------";
     };
     memNombreEl.addEventListener("input", actualizarTarjetaMem);
     memDniEl.addEventListener("input", actualizarTarjetaMem);

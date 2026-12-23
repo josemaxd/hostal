@@ -228,7 +228,8 @@
               </div>
               <div class="col-12 col-sm-5">
                 <label for="memDni" class="form-label">DNI</label>
-                <input type="text" inputmode="numeric" maxlength="12" class="form-control" id="memDni" placeholder="Ej. 12345678" required>
+                <input type="text" inputmode="numeric" minlength="8" maxlength="8" pattern="\d{8}" class="form-control" id="memDni" placeholder="8 dígitos" required>
+                <div class="invalid-feedback">Ingresa 8 dígitos.</div>
               </div>
             </div>
 
