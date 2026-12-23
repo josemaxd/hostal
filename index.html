@@ -284,25 +284,10 @@
         </div>
         <form id="formMembresia" novalidate>
           <div class="modal-body">
-            <p class="muted small mb-2">Beneficios por visitas en el año (descuento en alojamiento):</p>
-            <ul class="rules-list mb-3" id="listaMembresia"></ul>
-            <div class="row g-2 mb-3">
-              <div class="col-12 col-sm-7">
-                <label for="memNombre" class="form-label">Nombre completo</label>
-                <input type="text" class="form-control" id="memNombre" placeholder="Tu nombre" required>
-              </div>
-              <div class="col-12 col-sm-5">
-                <label for="memDni" class="form-label">DNI</label>
-                <input type="text" inputmode="numeric" minlength="8" maxlength="8" pattern="\d{8}" class="form-control"
-                  id="memDni" placeholder="8 dígitos" required>
-                <div class="invalid-feedback">Ingresa 8 dígitos.</div>
-              </div>
-            </div>
-
-            <div class="member-card" aria-label="Tarjeta de Fidelización">
+            <div class="member-card mb-3" aria-label="Tarjeta Cliente frecuente">
               <div class="d-flex justify-content-between align-items-start mb-2">
                 <div>
-                  <span class="member-eyebrow">TARJETA DE FIDELIZACIÓN · VISITAS EN EL AÑO</span>
+                  <span class="member-eyebrow">CLIENTE FRECUENTE</span>
                   <strong class="d-block fs-6">PRINCESS Hostal ⭐⭐⭐</strong>
                 </div>
                 <i class="bi bi-award-fill fs-3 text-warning"></i>
@@ -323,6 +308,21 @@
                   <span class="member-label">DNI</span>
                   <strong id="cardMemDni">--------</strong>
                 </div>
+              </div>
+            </div>
+
+            <p class="muted small mb-2">Beneficios por visitas en el año (descuento en alojamiento):</p>
+            <ul class="rules-list mb-3" id="listaMembresia"></ul>
+            <div class="row g-2">
+              <div class="col-12 col-sm-7">
+                <label for="memNombre" class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" id="memNombre" placeholder="Tu nombre" required>
+              </div>
+              <div class="col-12 col-sm-5">
+                <label for="memDni" class="form-label">DNI</label>
+                <input type="text" inputmode="numeric" minlength="8" maxlength="8" pattern="\d{8}" class="form-control"
+                  id="memDni" placeholder="8 dígitos" required>
+                <div class="invalid-feedback">Ingresa 8 dígitos.</div>
               </div>
             </div>
           </div>
