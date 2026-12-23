@@ -152,10 +152,10 @@ const HOSTAL = {
 
   // Reglamento interno (se muestra en una ventana, ya no hace falta el PDF)
   reglamento: [
-    "Check-in y check-out las 24 horas, según disponibilidad.",
-    "Presentar documento de identidad de todos los huéspedes al ingresar.",
+    "Check-in: 12:00 p. m. · Check-out: 11:00 p. m., según disponibilidad.",
+    "Presentar documento de identidad de todos los huéspedes al ingresar, según la Ley N.° 30802. Se guarda una copia de documento de identidad para tener soporte ante una fiscalización.",
     "Respetar el silencio entre las 10:00 p. m. y las 7:00 a. m.",
-    "No se permite fumar ni consumir sustancias ilegales dentro del hostal.",
+    "No se permite fumar (Ley N.° 29517) ni consumir sustancias ilegales dentro del hostal.",
     "No se permiten visitas en las habitaciones sin autorización de recepción.",
     "El hostal no se responsabiliza por objetos de valor no entregados en recepción.",
     "Cualquier daño en la habitación será asumido por el huésped."
