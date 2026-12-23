@@ -865,8 +865,67 @@ Gracias.`;
   actualizarEdadesNinos();
   if (ninosEl) ninosEl.addEventListener("input", actualizarEdadesNinos);
 
+  const btnAgregarHab = document.getElementById("btnAgregarHabitacion");
+  const carritoWrap = document.getElementById("carritoHabitacionesWrap");
+  const listaCarritoHabs = document.getElementById("listaCarritoHabs");
+  const carritoHabitaciones = [];
+
+  function calcularSubtotalHab(nombreHab, extraPersona, rango) {
+    const hab = HOSTAL.habitaciones.find(h => h.nombre === nombreHab);
+    if (!hab || !hab.precio) return null;
+    const factorExtra = extraPersona ? (1 + extraPct / 100) : 1;
+    if (!rango) return hab.precio * factorExtra;
+    if (rango.modo === "horas") {
+      let base = hab.precio;
+      if (rango.early) base += hab.precio * (earlyPct / 100);
+      if (rango.late) base += hab.precio * (latePct / 100);
+      return base * factorExtra;
+    }
+    return hab.precio * rango.unidades * factorExtra;
+  }
+
+  function renderCarrito() {
+    if (!carritoWrap || !listaCarritoHabs) return;
+    carritoWrap.classList.toggle("d-none", !carritoHabitaciones.length);
+    const rango = calcularRangoReserva();
+    listaCarritoHabs.innerHTML = carritoHabitaciones.map((item, i) => {
+      const sub = calcularSubtotalHab(item.nombre, item.extraPersona, rango);
+      const precioTxt = sub !== null ? `S/ ${sub}` : "Por confirmar";
+      return `
+        <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-white border small">
+          <div>
+            <strong>${i + 1}. ${esc(item.nombre)}</strong>${item.extraPersona ? ` <span class="text-granate">(+1 persona, +${extraPct}%)</span>` : ""}
+            <span class="text-muted ms-1">· ${precioTxt}</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" data-quitar-hab="${i}" aria-label="Quitar habitación">&times;</button>
+        </div>`;
+    }).join("");
+  }
+
+  if (btnAgregarHab) {
+    btnAgregarHab.addEventListener("click", () => {
+      const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
+      const conExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
+      carritoHabitaciones.push({ nombre: select.value, extraPersona: conExtra });
+      if (personaExtraEl) personaExtraEl.checked = false;
+      renderCarrito();
+      actualizarResumen();
+    });
+  }
+
+  if (listaCarritoHabs) {
+    listaCarritoHabs.addEventListener("click", e => {
+      const btn = e.target.closest("[data-quitar-hab]");
+      if (!btn) return;
+      carritoHabitaciones.splice(Number(btn.dataset.quitarHab), 1);
+      renderCarrito();
+      actualizarResumen();
+    });
+  }
+
   function actualizarResumen() {
     actualizarOpcionesTipo();
+    renderCarrito();
     const rango = calcularRangoReserva();
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
     const conPersonaExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
@@ -878,38 +937,30 @@ Gracias.`;
       return;
     }
 
+    const todasHabs = [...carritoHabitaciones, { nombre: select.value, extraPersona: conPersonaExtra }];
+    let totalGlobal = 0;
+    let todosConPrecio = true;
+    todasHabs.forEach(item => {
+      const sub = calcularSubtotalHab(item.nombre, item.extraPersona, rango);
+      if (sub === null) todosConPrecio = false;
+      else totalGlobal += sub;
+    });
+
     let texto = "";
     if (modo === "horas") {
       texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 m. · Salida 11:00 p. m.`;
-      if (hab && hab.precio) {
-        let totalEst = hab.precio;
-        if (rango.early) totalEst += hab.precio * (earlyPct / 100);
-        if (rango.late) totalEst += hab.precio * (latePct / 100);
-        if (conPersonaExtra) totalEst *= (1 + extraPct / 100);
-        texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
-      } else {
-        texto += " · Precio por confirmar";
-      }
+      texto += todosConPrecio ? ` · Total estimado: <strong>S/ ${totalGlobal}</strong>` : " · Precio por confirmar";
       if (rango.early) texto += `<div class="small mt-1">+ Ingreso anticipado (${earlyPct}% adicional)</div>`;
       if (rango.late) texto += `<div class="small">+ Late check-out (${latePct}% adicional)</div>`;
     } else if (rango) {
       texto = `<i class="bi bi-moon-stars"></i> ${formatoFecha(rango.inicio)} → ${formatoFecha(rango.fin)} (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}) · Ingreso 12:00 m. · Salida 11:00 p. m.`;
-      if (hab && hab.precio) {
-        let totalEst = hab.precio * rango.unidades;
-        if (conPersonaExtra) totalEst *= (1 + extraPct / 100);
-        texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
-      } else {
-        texto += " · Precio por confirmar";
-      }
+      texto += todosConPrecio ? ` · Total estimado: <strong>S/ ${totalGlobal}</strong>` : " · Precio por confirmar";
     } else {
       texto = `<i class="bi bi-moon-stars"></i> Ingreso 12:00 m. · Salida 11:00 p. m.`;
-      if (hab && hab.precio) {
-        let tarifaBase = hab.precio;
-        if (conPersonaExtra) tarifaBase *= (1 + extraPct / 100);
-        texto += ` · Tarifa: <strong>S/ ${tarifaBase}</strong> / noche`;
-      } else {
-        texto += " · Precio por confirmar";
-      }
+      texto += todosConPrecio ? ` · Tarifa: <strong>S/ ${totalGlobal}</strong> / noche` : " · Precio por confirmar";
+    }
+    if (todasHabs.length > 1) {
+      texto += `<div class="small mt-1 fw-semibold">${todasHabs.length} habitaciones en esta reserva (${carritoHabitaciones.length} agregadas + selección actual)</div>`;
     }
     if (conPersonaExtra) {
       texto += `<div class="small mt-1">+ 1 persona adicional (+${extraPct}% del monto)</div>`;
@@ -956,12 +1007,18 @@ Gracias.`;
 
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
     const conPersonaExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
-    let total = rango.modo === "horas"
-      ? (hab && hab.precio ? hab.precio + (rango.early ? hab.precio * (earlyPct / 100) : 0) + (rango.late ? hab.precio * (latePct / 100) : 0) : null)
-      : (hab && hab.precio ? hab.precio * rango.unidades : null);
-    if (total !== null && conPersonaExtra) {
-      total *= (1 + extraPct / 100);
-    }
+    const todasHabs = [...carritoHabitaciones, { nombre: select.value, extraPersona: conPersonaExtra }];
+
+    let total = 0;
+    let todosConPrecio = true;
+    const lineasHabs = todasHabs.map((item, idx) => {
+      const sub = calcularSubtotalHab(item.nombre, item.extraPersona, rango);
+      if (sub === null) todosConPrecio = false;
+      else total += sub;
+      const extraTxt = item.extraPersona ? ` (+1 persona adicional, +${extraPct}%)` : "";
+      const subTxt = sub !== null ? ` - S/ ${sub}` : "";
+      return todasHabs.length > 1 ? `\n  ${idx + 1}. ${item.nombre}${extraTxt}${subTxt}` : `${item.nombre}${extraTxt}`;
+    });
 
     const nombre = document.getElementById("rNombre").value.trim();
     const telefono = document.getElementById("rTelefono").value.trim();
@@ -980,14 +1037,18 @@ Gracias.`;
       ? `\n*Menores de 18 años:* ${ninos} (Edades: ${edadesNinos})`
       : "\n*Menores de 18 años:* Ninguno";
 
+    const etiquetaHabs = todasHabs.length > 1
+      ? `*Habitaciones (${todasHabs.length}):*${lineasHabs.join("")}`
+      : `*Habitación:* ${lineasHabs[0]}`;
+
     const mensaje =
       `Hola, quisiera solicitar una reserva en ${HOSTAL.nombre}:
 
 *Nombre:* ${nombre}
 *Celular:* ${telefono}
-*Habitación:* ${select.value}${conPersonaExtra ? ` (+1 persona adicional, +${extraPct}%)` : ""}
+${etiquetaHabs}
 ${detalleTiempo}${horaLlegadaTacna ? `\n*Hora aprox. llegada a Tacna:* ${horaLlegadaTacna}` : ""}
-*Adultos:* ${adultos}${detalleMenores}${total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
+*Adultos:* ${adultos}${detalleMenores}${todosConPrecio && total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
 
 ¿Tienen disponibilidad? Gracias.`;
 
