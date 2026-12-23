@@ -77,22 +77,22 @@ const HOSTAL = {
   totalResenas: 42,
   resenas: [
     {
-      autor: "Carlos M.",
-      estrellas: 5,
-      fecha: "Hace 2 semanas",
-      comentario: "Muy buena ubicación céntrica, habitaciones limpias y atención amable."
-    },
-    {
-      autor: "Lucía R.",
+      autor: "Carolina Andrea LLano Perez",
       estrellas: 5,
       fecha: "Hace 1 mes",
-      comentario: "Excelente relación calidad-precio. Ideal para descansar tranquilo en Tacna."
+      comentario: "Excelente ubicación, buena atención, buen y contundente desayuno y las camas excelentes, muy limpio y lo más importante barato."
     },
     {
-      autor: "Diego P.",
+      autor: "Jacqueline Fuenzalida",
+      estrellas: 5,
+      fecha: "Hace 1 año",
+      comentario: "Además de estar bien ubicado y buenos precios, tiene estacionamiento en el mismo hotel, a pasos del mall Solari y del mercado Bolognesi... Excelente."
+    },
+    {
+      autor: "Carlos Duglas Estañaro",
       estrellas: 4,
-      fecha: "Hace 1 mes",
-      comentario: "Check-in rápido y buena señal de WiFi. Sin duda volvería."
+      fecha: "Hace 1 año",
+      comentario: "Muy buen hotel, tranquilo, muy amable el personal y cerca del centro, lo recomiendo."
     }
   ],
 
