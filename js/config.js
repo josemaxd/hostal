@@ -72,8 +72,8 @@ const HOSTAL = {
   // (el reglamento ahora está en la lista "reglamento" de más abajo)
 
   // Reseñas de huéspedes: EJEMPLO para el boceto. Reemplazar por las reales de Google Maps antes de publicar.
-  resenasUrl: "https://www.google.com/maps/search/?api=1&query=-18.0135365,-70.2457962",
-  calificacion: "4.8",
+  resenasUrl: "https://maps.app.goo.gl/T3QEXTpTPEBCmHwr7",
+  calificacion: "4.4",
   totalResenas: 42,
   resenas: [
     {
