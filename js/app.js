@@ -484,8 +484,7 @@ Muchas gracias.`;
 
 ¡Gracias!`;
 
-      const waArticulos = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
-      window.open(`https://wa.me/${waArticulos}?text=${encodeURIComponent(mensaje)}`, "_blank");
+      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
     });
   }
 
@@ -520,8 +519,7 @@ Muchas gracias.`;
 
 Gracias.`;
 
-      const waArticulos = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
-      window.open(`https://wa.me/${waArticulos}?text=${encodeURIComponent(mensaje)}`, "_blank");
+      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
     });
   }
 
