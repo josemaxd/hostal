@@ -22,6 +22,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (data.reglasReserva && typeof data.reglasReserva === "object") {
         HOSTAL.reglasReserva = data.reglasReserva;
       }
+      if (Array.isArray(data.serviciosAdicionales) && data.serviciosAdicionales.length) {
+        HOSTAL.serviciosAdicionales = data.serviciosAdicionales;
+      }
     }
   } catch { /* En apertura local sin servidor usa config.js */ }
 
@@ -398,6 +401,135 @@ Muchas gracias.`;
 
       const waArticulos = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
       window.open(`https://wa.me/${waArticulos}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    });
+  }
+
+  // ---------- 5f-bis. Servicios adicionales (Cafetería / Varios / Otros) ----------
+  const listaAdicionales = document.getElementById("listaAdicionales");
+  const formAdicionales = document.getElementById("formAdicionales");
+  if (listaAdicionales && formAdicionales) {
+    const adiFiltros = document.getElementById("adiFiltros");
+    const adiResumen = document.getElementById("adiResumen");
+    const adiError = document.getElementById("adiError");
+    const catalogoAdi = HOSTAL.serviciosAdicionales || [];
+    const cantidadesAdi = {};
+    let catActiva = "Todas";
+
+    const categorias = ["Todas", ...new Set(catalogoAdi.map(x => x.categoria))];
+    if (adiFiltros) {
+      adiFiltros.innerHTML = categorias.map(c =>
+        `<button type="button" class="filter-btn ${c === "Todas" ? "active" : ""}" data-adi-cat="${esc(c)}">${esc(c)}</button>`
+      ).join("");
+      adiFiltros.addEventListener("click", e => {
+        const btn = e.target.closest("[data-adi-cat]");
+        if (!btn) return;
+        catActiva = btn.dataset.adiCat;
+        adiFiltros.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderAdicionales();
+      });
+    }
+
+    function actualizarResumenAdi() {
+      let total = 0;
+      let count = 0;
+      catalogoAdi.forEach((item, idx) => {
+        const qty = cantidadesAdi[idx] || 0;
+        if (qty > 0) {
+          count += qty;
+          total += qty * Number(item.precio || 0);
+        }
+      });
+      if (count > 0) {
+        adiResumen.innerHTML = `<i class="bi bi-bag-check"></i> ${count} producto${count > 1 ? "s" : ""} · Total estimado: <strong>S/ ${total.toFixed(2)}</strong>`;
+        adiResumen.classList.remove("d-none");
+        if (adiError) adiError.classList.add("d-none");
+      } else {
+        adiResumen.classList.add("d-none");
+      }
+    }
+
+    function renderAdicionales() {
+      const filtrados = catalogoAdi
+        .map((item, idx) => ({ ...item, idx }))
+        .filter(item => catActiva === "Todas" || item.categoria === catActiva);
+
+      listaAdicionales.innerHTML = filtrados.map(item => {
+        const qty = cantidadesAdi[item.idx] || 0;
+        return `
+          <div class="d-flex justify-content-between align-items-center gap-2 p-2 rounded-3 bg-white border">
+            <div>
+              <div class="fw-semibold small">${esc(item.nombre)}</div>
+              <div class="text-muted" style="font-size:.76rem">${esc(item.categoria)} · <strong class="text-granate">S/ ${Number(item.precio).toFixed(2)}</strong></div>
+            </div>
+            <div class="d-flex align-items-center gap-1 flex-shrink-0">
+              <button type="button" class="btn btn-light-card btn-sm px-2 py-1" data-adi-dec="${item.idx}" aria-label="Quitar">−</button>
+              <span class="px-2 fw-semibold small" id="adiQty${item.idx}">${qty}</span>
+              <button type="button" class="btn btn-granate btn-sm px-2 py-1" data-adi-inc="${item.idx}" aria-label="Agregar">+</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    renderAdicionales();
+
+    listaAdicionales.addEventListener("click", e => {
+      const inc = e.target.closest("[data-adi-inc]");
+      const dec = e.target.closest("[data-adi-dec]");
+      if (inc) {
+        const idx = Number(inc.dataset.adiInc);
+        cantidadesAdi[idx] = (cantidadesAdi[idx] || 0) + 1;
+        const qtyEl = document.getElementById(`adiQty${idx}`);
+        if (qtyEl) qtyEl.textContent = cantidadesAdi[idx];
+        actualizarResumenAdi();
+      } else if (dec) {
+        const idx = Number(dec.dataset.adiDec);
+        if ((cantidadesAdi[idx] || 0) > 0) {
+          cantidadesAdi[idx] -= 1;
+          const qtyEl = document.getElementById(`adiQty${idx}`);
+          if (qtyEl) qtyEl.textContent = cantidadesAdi[idx];
+          actualizarResumenAdi();
+        }
+      }
+    });
+
+    formAdicionales.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!formAdicionales.checkValidity()) {
+        formAdicionales.classList.add("was-validated");
+        return;
+      }
+      const lineas = [];
+      let total = 0;
+      catalogoAdi.forEach((item, idx) => {
+        const qty = cantidadesAdi[idx] || 0;
+        if (qty > 0) {
+          const sub = qty * Number(item.precio || 0);
+          total += sub;
+          lineas.push(`- ${qty}x ${item.nombre} (S/ ${sub.toFixed(2)})`);
+        }
+      });
+      if (!lineas.length) {
+        if (adiError) adiError.classList.remove("d-none");
+        return;
+      }
+      if (adiError) adiError.classList.add("d-none");
+
+      const hab = document.getElementById("adiHab").value.trim();
+      const nombre = document.getElementById("adiNombre").value.trim();
+      const notas = document.getElementById("adiNotas").value.trim();
+      const waTarget = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
+      const mensaje =
+`Hola ${HOSTAL.nombre}, solicito servicios adicionales:
+
+*Habitación:* ${hab}
+*Huésped:* ${nombre}
+*Pedido:*
+${lineas.join("\n")}
+*Total estimado:* S/ ${total.toFixed(2)}${notas ? `\n*Indicaciones:* ${notas}` : ""}
+
+Muchas gracias.`;
+
+      window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(mensaje)}`, "_blank");
     });
   }
 

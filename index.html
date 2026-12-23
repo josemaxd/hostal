@@ -83,6 +83,9 @@
         <button type="button" class="quick-btn" data-bs-toggle="modal" data-bs-target="#modalServicios">
           <i class="bi bi-stars"></i><span>Servicios</span>
         </button>
+        <button type="button" class="quick-btn" data-bs-toggle="modal" data-bs-target="#modalAdicionales">
+          <i class="bi bi-bag-plus"></i><span>Servicios adicionales</span>
+        </button>
       </div>
     </section>
 
@@ -100,6 +103,47 @@
     <a id="btnFlotante" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
       <i class="bi bi-whatsapp"></i>
     </a>
+  </div>
+
+  <!-- MODAL SERVICIOS ADICIONALES -->
+  <div class="modal fade" id="modalAdicionales" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Servicios adicionales</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="formAdicionales" novalidate>
+          <div class="modal-body">
+            <div class="row g-2 mb-3">
+              <div class="col-5">
+                <label for="adiHab" class="form-label">N° Habitación</label>
+                <input type="text" class="form-control" id="adiHab" placeholder="Ej. 201" required>
+              </div>
+              <div class="col-7">
+                <label for="adiNombre" class="form-label">Tu nombre</label>
+                <input type="text" class="form-control" id="adiNombre" placeholder="Ej. Luis" required>
+              </div>
+            </div>
+
+            <div class="filter-pills mb-3" id="adiFiltros"></div>
+            <div id="listaAdicionales" class="d-flex flex-column gap-2 mb-3"></div>
+
+            <div class="mb-2">
+              <label for="adiNotas" class="form-label">Indicaciones adicionales (opcional)</label>
+              <textarea class="form-control" id="adiNotas" rows="2" placeholder="Ej. Sin azúcar, bien helado, etc."></textarea>
+            </div>
+            <div class="resumen d-none mb-2" id="adiResumen"></div>
+            <div id="adiError" class="text-danger small d-none">Selecciona al menos un producto o servicio para pedir.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-wa w-100 btn-lg">
+              <i class="bi bi-whatsapp"></i> Pedir por WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL SERVICIOS -->
