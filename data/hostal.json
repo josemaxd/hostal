@@ -115,7 +115,7 @@
       "nombre": "Doble Familiar",
       "capacidad": 3,
       "cama": "1 cama de 2 plazas y 1 cama de 1.5 plazas",
-      "descripcion": "Ideal para 3 personas o familias pequeñas, con una cama de 2 plazas y una de plaza y media.",
+      "descripcion": "Ideal para 3 personas o familias pequeñas, con una cama de 2 plazas y una de 1.5 plazas.",
       "amenidades": [
         "Cafetería 7:30–9:00 AM",
         "TV Smart (Netflix / Disney+)",
@@ -137,7 +137,7 @@
       "nombre": "Triple",
       "capacidad": 3,
       "cama": "3 camas de 1.5 plazas",
-      "descripcion": "Tres camas de plaza y media en un ambiente cómodo y funcional para compañeros o amigos.",
+      "descripcion": "Tres camas de 1.5 plazas en un ambiente cómodo y funcional para compañeros o amigos.",
       "amenidades": [
         "Cafetería 7:30–9:00 AM",
         "TV Smart (Netflix / Disney+)",
@@ -160,7 +160,7 @@
       "nombre": "Triple Familiar",
       "capacidad": 4,
       "cama": "1 cama de 2 plazas y 2 camas de 1.5 plazas",
-      "descripcion": "Habitación espaciosa para 4 personas con una cama de 2 plazas y dos de plaza y media.",
+      "descripcion": "Habitación espaciosa para 4 personas con una cama de 2 plazas y dos de 1.5 plazas.",
       "amenidades": [
         "Cafetería 7:30–9:00 AM",
         "TV Smart (Netflix / Disney+)",
@@ -182,7 +182,7 @@
       "nombre": "Cuádruple",
       "capacidad": 4,
       "cama": "4 camas de 1.5 plazas",
-      "descripcion": "Cuatro camas de plaza y media, ideal para grupos de amigos o delegaciones.",
+      "descripcion": "Cuatro camas de 1.5 plazas, ideal para grupos de amigos o delegaciones.",
       "amenidades": [
         "Cafetería 7:30–9:00 AM",
         "TV Smart (Netflix / Disney+)",
@@ -205,7 +205,7 @@
       "nombre": "Cuádruple Familiar",
       "capacidad": 5,
       "cama": "1 cama de 2 plazas y 3 camas de 1.5 plazas",
-      "descripcion": "Nuestra habitación más amplia para 5 personas, con una cama de 2 plazas y tres de plaza y media.",
+      "descripcion": "Nuestra habitación más amplia para 5 personas, con una cama de 2 plazas y tres de 1.5 plazas.",
       "amenidades": [
         "Cafetería 7:30–9:00 AM",
         "TV Smart (Netflix / Disney+)",
