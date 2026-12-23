@@ -16,7 +16,19 @@ const HOSTAL = {
   checkin: "Las 24 H",
   checkout: "Las 24 H",
 
-  quienesSomos: "En Hostal Princess te ofrecemos habitaciones cómodas, limpias y seguras en el corazón de Tacna. Contamos con atención las 24 horas para viajeros, parejas y familias que buscan tranquilidad y buena ubicación.",
+  quienesSomos: {
+    razonSocial: "INVERSIONES ABI S.A.C.",
+    marca: "PRINCESS HOSTAL ★★★",
+    vision: "Alcanzar el reconocimiento y preferencia de los clientes como el mejor establecimiento especializado de Tacna, en brindar un servicio personalizado y lo mejor de la hospitalidad peruana.",
+    mision: "Estamos comprometidos en brindar un servicio personalizado, que cumpla plenamente con los requerimientos y expectativas de las personas que viajan a Tacna por salud, negocio o placer, y donde los huéspedes reciban un trato sincero y cálido con sensación de hogar.",
+    valores: "HONRADEZ – RESPONSABILIDAD – RESPETO – CALIDEZ",
+    objetivos: [
+      "Ofrecer una atención personalizada a cada huésped o familia alojada.",
+      "Mantener el vínculo familiar como nuestro capital humano responsable y profesional.",
+      "Mantener la competitividad del establecimiento a través de constantes capacitaciones del personal y mejoras continuas de las instalaciones.",
+      "Conservar la honradez y calidez como principales valores del negocio."
+    ]
+  },
   membresiaBeneficios: [
     "10% de descuento desde tu tercera estadía.",
     "Check-in prioritario y salida flexible según disponibilidad.",

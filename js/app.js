@@ -411,7 +411,35 @@ Muchas gracias.`;
 
   // ---------- 5g. Quiénes somos, Valoración y Membresía ----------
   const quienesEl = document.getElementById("textoQuienesSomos");
-  if (quienesEl) quienesEl.textContent = HOSTAL.quienesSomos || "";
+  if (quienesEl && HOSTAL.quienesSomos) {
+    const q = HOSTAL.quienesSomos;
+    if (typeof q === "string") {
+      quienesEl.textContent = q;
+    } else {
+      const objetivosHtml = (q.objetivos || []).map(o => `<li>${esc(o)}</li>`).join("");
+      quienesEl.innerHTML = `
+        <div class="text-center mb-3">
+          <strong class="d-block">${esc(q.razonSocial)}</strong>
+          <strong class="d-block text-granate">${esc(q.marca)}</strong>
+        </div>
+        <div class="mb-3">
+          <h3 class="h6 text-center fw-bold mb-1">VISIÓN</h3>
+          <p class="small mb-0">${esc(q.vision)}</p>
+        </div>
+        <div class="mb-3">
+          <h3 class="h6 text-center fw-bold mb-1">MISIÓN</h3>
+          <p class="small mb-0">${esc(q.mision)}</p>
+        </div>
+        <div class="mb-3 text-center">
+          <h3 class="h6 fw-bold mb-1">VALORES</h3>
+          <p class="small fw-semibold mb-0">${esc(q.valores)}</p>
+        </div>
+        <div>
+          <h3 class="h6 text-center fw-bold mb-2">OBJETIVOS</h3>
+          <ul class="rules-list small mb-0">${objetivosHtml}</ul>
+        </div>`;
+    }
+  }
 
   const listaMembresia = document.getElementById("listaMembresia");
   if (listaMembresia) {
