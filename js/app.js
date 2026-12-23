@@ -547,7 +547,7 @@ Gracias.`;
     const vigente = !hasta || new Date(hasta) > new Date();
     const tieneContenido = Boolean(titulo || descripcion || imagen);
     const claveVisto = `hp_anuncio_${titulo || ""}_${hasta || ""}_${imagen || ""}`;
-    if (vigente && tieneContenido && !sessionStorage.getItem(claveVisto)) {
+    if (vigente && tieneContenido) {
       const modalWrap = document.createElement("div");
       modalWrap.className = "modal fade";
       modalWrap.id = "modalAnuncio";
@@ -571,7 +571,6 @@ Gracias.`;
         </div>`;
       document.body.appendChild(modalWrap);
       modalWrap.addEventListener("hidden.bs.modal", () => {
-        try { sessionStorage.setItem(claveVisto, "1"); } catch { /* ignore */ }
         modalWrap.remove();
       });
       new bootstrap.Modal(modalWrap).show();
