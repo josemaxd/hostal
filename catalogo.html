@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hostal Princess | Catálogo de habitaciones</title>
-  <meta name="description" content="Catálogo completo de habitaciones de Hostal Princess: capacidades, servicios y reservas.">
+  <meta name="description"
+    content="Catálogo completo de habitaciones de Hostal Princess: capacidades, servicios y reservas.">
   <meta name="theme-color" content="#8A2434">
 
   <!-- PWA -->
@@ -15,20 +17,24 @@
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link href="css/styles.css?v=3" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link href="css/styles.css?v=6" rel="stylesheet">
 </head>
+
 <body>
 
   <!-- HERO -->
   <header class="hero hero-compact" id="hero">
     <div class="container">
+      <img src="assets/img/logo.jpg" alt="Logo Hostal Princess" class="hero-logo mb-2">
       <p class="eyebrow" data-text="nombre">Hostal Princess</p>
       <h1>Catálogo de habitaciones</h1>
       <p class="hero-sub">Elige la habitación ideal para tu estadía y consulta disponibilidad al instante.</p>
       <nav class="hero-tabs" aria-label="Navegación principal">
         <a href="index.html" class="hero-tab"><i class="bi bi-house-door"></i> Inicio</a>
-        <a href="catalogo.html" class="hero-tab active"><i class="bi bi-grid"></i> Catálogo</a>
+        <a href="catalogo.html" class="hero-tab active"><i class="bi bi-grid"></i> Nuestras Habitaciones</a>
       </nav>
     </div>
   </header>
@@ -54,7 +60,9 @@
     </section>
 
     <footer class="footer">
-      <span data-text="nombre"></span>
+      <strong data-text="nombre" class="d-block"></strong>
+      <div class="small"><span data-text="direccion"></span> · <span data-text="ciudad"></span></div>
+      <div class="small">Reservas: <a id="btnFooterTel" class="text-decoration-none fw-semibold" data-text="telefono"></a></div>
     </footer>
   </main>
 
@@ -115,7 +123,8 @@
               <label class="form-label d-block">Modalidad</label>
               <div class="btn-group w-100" role="group" aria-label="Modalidad de reserva">
                 <input type="radio" class="btn-check" name="rModo" id="rModoNoche" value="noche" checked>
-                <label class="btn btn-outline-granate" for="rModoNoche"><i class="bi bi-moon-stars"></i> Por noche</label>
+                <label class="btn btn-outline-granate" for="rModoNoche"><i class="bi bi-moon-stars"></i> Por
+                  noche</label>
                 <input type="radio" class="btn-check" name="rModo" id="rModoHoras" value="horas">
                 <label class="btn btn-outline-granate" for="rModoHoras"><i class="bi bi-clock"></i> Por horas</label>
               </div>
@@ -198,4 +207,5 @@
   <script src="js/festivos.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>

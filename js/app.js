@@ -49,6 +49,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (telHref) btnQuienesLlamar.href = telHref;
     else btnQuienesLlamar.remove();
   }
+  const btnFooterTel = document.getElementById("btnFooterTel");
+  if (btnFooterTel && telHref) {
+    btnFooterTel.href = telHref;
+  }
 
   const colEmail = document.getElementById("colEmail");
   if (colEmail) {
