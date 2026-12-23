@@ -684,13 +684,15 @@ body {
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
-.quick-btn:hover {
-  background: var(--crema-oscuro);
+.quick-btn:hover,
+.quick-btn:focus-visible {
+  background: #fff;
   border-color: var(--granate);
   color: var(--granate);
-  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(138, 36, 52, .16);
+  transform: translateY(-2px);
 }
 .quick-btn i {
   font-size: 1.15rem;
