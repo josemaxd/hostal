@@ -380,7 +380,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 Muchas gracias.`;
 
-      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+      const waArticulos = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
+      window.open(`https://wa.me/${waArticulos}?text=${encodeURIComponent(mensaje)}`, "_blank");
     });
   }
 
@@ -483,7 +484,8 @@ Muchas gracias.`;
 
 ¡Gracias!`;
 
-      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+      const waArticulos = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
+      window.open(`https://wa.me/${waArticulos}?text=${encodeURIComponent(mensaje)}`, "_blank");
     });
   }
 
@@ -518,7 +520,8 @@ Muchas gracias.`;
 
 Gracias.`;
 
-      window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
+      const waArticulos = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
+      window.open(`https://wa.me/${waArticulos}?text=${encodeURIComponent(mensaje)}`, "_blank");
     });
   }
 

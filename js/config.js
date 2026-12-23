@@ -2,6 +2,7 @@
 const HOSTAL = {
   nombre: "Hostal Princess",
   whatsapp: "51930499050",              // código de país + número, sin + ni espacios
+  whatsappArticulos: "51926456604",     // exclusivo para "Pedir a habitación"
   zonaHoraria: "America/Lima",
   direccion: "Hostal Princess - Av. Gregorio Albarracín 205",
   ciudad: "Tacna, Perú",
