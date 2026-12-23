@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ? `<img src="${fotos[0]}" alt="Habitación ${h.nombre}" loading="lazy">`
         : `<div class="room-ph"><i class="bi ${h.icono || "bi-door-open"}"></i></div>`;
 
-      const amenidades = (h.amenidades || []).slice(0, 3)
+      const amenidades = (h.amenidades || [])
         .map(a => `<span class="amenity-tag">${a}</span>`).join("");
 
       const col = document.createElement("div");
