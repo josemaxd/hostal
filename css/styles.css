@@ -17,13 +17,13 @@ body {
 
 /* ---------- HERO ---------- */
 .hero {
-  background: #780810 url("../assets/img/logo.jpg") center 1.4rem / min(460px, 92%) auto no-repeat;
+  background: #780810 url("../assets/img/logo.jpg") center center / 100% 100% no-repeat;
   color: #fff;
-  padding: 13.2rem 0 4.2rem;
+  padding: 11rem 0 3.8rem;
   text-align: center;
 }
 .hero-compact {
-  padding: 13rem 0 3.8rem;
+  padding: 10.5rem 0 3.5rem;
 }
 .hero h1 {
   font-family: "Playfair Display", serif;
@@ -356,12 +356,12 @@ body {
 /* ---------- PC ---------- */
 @media (min-width: 768px) {
   .hero {
-    background-position: center 1.8rem;
-    background-size: min(520px, 90%) auto;
-    padding: 16rem 0 5rem;
+    background-position: center center;
+    background-size: 100% 100%;
+    padding: 15.5rem 0 4.5rem;
   }
   .hero-compact {
-    padding: 15.5rem 0 4.2rem;
+    padding: 14.5rem 0 4rem;
   }
   .app { max-width: 880px; }
   .card-soft { padding: 1.6rem; }
