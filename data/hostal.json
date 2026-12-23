@@ -9,6 +9,11 @@
     "imagen": "",
     "hasta": ""
   },
+  "reglasReserva": {
+    "earlyCheckinPct": 50,
+    "lateCheckoutPct": 50,
+    "personaExtraPct": 50
+  },
   "habitaciones": [
     {
       "nombre": "Individual (Simple)",

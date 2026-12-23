@@ -19,6 +19,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (data.anuncio && typeof data.anuncio === "object") {
         HOSTAL.anuncio = data.anuncio;
       }
+      if (data.reglasReserva && typeof data.reglasReserva === "object") {
+        HOSTAL.reglasReserva = data.reglasReserva;
+      }
     }
   } catch { /* En apertura local sin servidor usa config.js */ }
 
@@ -684,6 +687,17 @@ Gracias.`;
   const grupoPersonaExtra = document.getElementById("grupoPersonaExtra");
   const personaExtraEl = document.getElementById("rPersonaExtra");
   const huespedesEl = document.getElementById("rHuespedes");
+  const reglas = HOSTAL.reglasReserva || {};
+  const earlyPct = reglas.earlyCheckinPct != null ? Number(reglas.earlyCheckinPct) : 50;
+  const latePct = reglas.lateCheckoutPct != null ? Number(reglas.lateCheckoutPct) : 50;
+  const extraPct = reglas.personaExtraPct != null ? Number(reglas.personaExtraPct) : 50;
+
+  const lblEarly = document.getElementById("labelEarlyPct");
+  const lblLate = document.getElementById("labelLatePct");
+  const lblExtra = document.getElementById("labelExtraPct");
+  if (lblEarly) lblEarly.textContent = `(${earlyPct}% adicional)`;
+  if (lblLate) lblLate.textContent = `(${latePct}% adicional)`;
+  if (lblExtra) lblExtra.textContent = `(+${extraPct}% del monto)`;
 
   function esIndividual(hab) {
     return Boolean(hab && (hab.capacidad === 1 || /individual/i.test(hab.nombre)));
@@ -716,27 +730,27 @@ Gracias.`;
       texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 m. · Salida 11:00 p. m.`;
       if (hab && hab.precio) {
         let totalEst = hab.precio;
-        if (rango.early) totalEst += hab.precio * 0.5;
-        if (rango.late) totalEst += hab.precio * 0.5;
-        if (conPersonaExtra) totalEst *= 1.5;
+        if (rango.early) totalEst += hab.precio * (earlyPct / 100);
+        if (rango.late) totalEst += hab.precio * (latePct / 100);
+        if (conPersonaExtra) totalEst *= (1 + extraPct / 100);
         texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
       } else {
         texto += " · Precio por confirmar";
       }
-      if (rango.early) texto += `<div class="small mt-1">+ Ingreso anticipado (50% adicional)</div>`;
-      if (rango.late) texto += `<div class="small">+ Late check-out (50% adicional)</div>`;
+      if (rango.early) texto += `<div class="small mt-1">+ Ingreso anticipado (${earlyPct}% adicional)</div>`;
+      if (rango.late) texto += `<div class="small">+ Late check-out (${latePct}% adicional)</div>`;
     } else {
       texto = `<i class="bi bi-moon-stars"></i> ${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}`;
       if (hab && hab.precio) {
         let totalEst = hab.precio * rango.unidades;
-        if (conPersonaExtra) totalEst *= 1.5;
+        if (conPersonaExtra) totalEst *= (1 + extraPct / 100);
         texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
       } else {
         texto += " · Precio por confirmar";
       }
     }
     if (conPersonaExtra) {
-      texto += `<div class="small mt-1">+ 1 persona adicional (+50% del monto)</div>`;
+      texto += `<div class="small mt-1">+ 1 persona adicional (+${extraPct}% del monto)</div>`;
     }
 
     resumen.innerHTML = texto;
@@ -780,10 +794,10 @@ Gracias.`;
     const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
     const conPersonaExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
     let total = rango.modo === "horas"
-      ? (hab && hab.precio ? hab.precio + (rango.early ? hab.precio * 0.5 : 0) + (rango.late ? hab.precio * 0.5 : 0) : null)
+      ? (hab && hab.precio ? hab.precio + (rango.early ? hab.precio * (earlyPct / 100) : 0) + (rango.late ? hab.precio * (latePct / 100) : 0) : null)
       : (hab && hab.precio ? hab.precio * rango.unidades : null);
     if (total !== null && conPersonaExtra) {
-      total *= 1.5;
+      total *= (1 + extraPct / 100);
     }
 
     const nombre = document.getElementById("rNombre").value.trim();
@@ -792,7 +806,7 @@ Gracias.`;
     const notas = document.getElementById("rNotas").value.trim();
 
     const detalleTiempo = rango.modo === "horas"
-      ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 m. · Salida 11:00 p. m.${rango.early ? "\n*Ingreso anticipado:* Sí (50% adicional)" : ""}${rango.late ? "\n*Late check-out:* Sí (50% adicional)" : ""}`
+      ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 m. · Salida 11:00 p. m.${rango.early ? `\n*Ingreso anticipado:* Sí (${earlyPct}% adicional)` : ""}${rango.late ? `\n*Late check-out:* Sí (${latePct}% adicional)` : ""}`
       : `*Modalidad:* Por noche (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"})\n*Llegada:* ${formatoFecha(llegada.value)}\n*Salida:* ${formatoFecha(salida.value)}`;
 
     const mensaje =
@@ -800,7 +814,7 @@ Gracias.`;
 
 *Nombre:* ${nombre}
 *Celular:* ${telefono}
-*Habitación:* ${select.value}${conPersonaExtra ? " (+1 persona adicional, +50%)" : ""}
+*Habitación:* ${select.value}${conPersonaExtra ? ` (+1 persona adicional, +${extraPct}%)` : ""}
 ${detalleTiempo}
 *Huéspedes:* ${huespedes}${total ? `\n*Total estimado:* S/ ${total}` : ""}${notas ? `\n*Comentarios:* ${notas}` : ""}
 
