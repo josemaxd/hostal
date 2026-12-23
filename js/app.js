@@ -735,16 +735,18 @@ Gracias.`;
   function actualizarResumen() {
     actualizarOpcionesTipo();
     const rango = calcularRangoReserva();
-    if (!rango) {
+    const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
+    const conPersonaExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
+    const modo = modoActual();
+
+    if (!rango && modo === "horas") {
       resumen.classList.add("d-none");
       if (btnEnviar) btnEnviar.disabled = false;
       return;
     }
 
-    const hab = HOSTAL.habitaciones.find(h => h.nombre === select.value);
-    const conPersonaExtra = Boolean(esIndividual(hab) && personaExtraEl && personaExtraEl.checked);
     let texto = "";
-    if (rango.modo === "horas") {
+    if (modo === "horas") {
       texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 m. · Salida 11:00 p. m.`;
       if (hab && hab.precio) {
         let totalEst = hab.precio;
@@ -757,12 +759,21 @@ Gracias.`;
       }
       if (rango.early) texto += `<div class="small mt-1">+ Ingreso anticipado (${earlyPct}% adicional)</div>`;
       if (rango.late) texto += `<div class="small">+ Late check-out (${latePct}% adicional)</div>`;
-    } else {
-      texto = `<i class="bi bi-moon-stars"></i> ${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}`;
+    } else if (rango) {
+      texto = `<i class="bi bi-moon-stars"></i> ${formatoFecha(rango.inicio)} → ${formatoFecha(rango.fin)} (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}) · Ingreso 12:00 m. · Salida 11:00 p. m.`;
       if (hab && hab.precio) {
         let totalEst = hab.precio * rango.unidades;
         if (conPersonaExtra) totalEst *= (1 + extraPct / 100);
         texto += ` · Total estimado: <strong>S/ ${totalEst}</strong>`;
+      } else {
+        texto += " · Precio por confirmar";
+      }
+    } else {
+      texto = `<i class="bi bi-moon-stars"></i> Ingreso 12:00 m. · Salida 11:00 p. m.`;
+      if (hab && hab.precio) {
+        let tarifaBase = hab.precio;
+        if (conPersonaExtra) tarifaBase *= (1 + extraPct / 100);
+        texto += ` · Tarifa: <strong>S/ ${tarifaBase}</strong> / noche`;
       } else {
         texto += " · Precio por confirmar";
       }
@@ -775,6 +786,7 @@ Gracias.`;
     resumen.classList.remove("d-none");
     if (btnEnviar) btnEnviar.disabled = false;
   }
+  actualizarResumen();
 
   llegada.addEventListener("change", () => {
     salida.min = llegada.value || hoy;
