@@ -534,7 +534,7 @@ Muchas gracias.`;
       const nombre = memNombreEl.value.trim();
       const dni = memDniEl.value.trim();
       const mensaje =
-`Hola ${HOSTAL.nombre}, quisiera solicitar mi tarjeta de membresía:
+`Hola ${HOSTAL.nombre}, quisiera solicitar mi tarjeta de fidelización:
 
 *Nombre:* ${nombre}
 *DNI:* ${dni}
