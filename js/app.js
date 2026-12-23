@@ -16,6 +16,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (typeof data.wifiQrFoto === "string" && data.wifiQrFoto.trim()) {
         HOSTAL.wifiQrFoto = data.wifiQrFoto.trim();
       }
+      if (data.anuncio && typeof data.anuncio === "object") {
+        HOSTAL.anuncio = data.anuncio;
+      }
     }
   } catch { /* En apertura local sin servidor usa config.js */ }
 
@@ -536,6 +539,43 @@ Gracias.`;
 
       window.open(`https://wa.me/${HOSTAL.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank");
     });
+  }
+
+  // ---------- 5h. Anuncio / Notificación emergente ----------
+  if (HOSTAL.anuncio && HOSTAL.anuncio.activo) {
+    const { titulo, descripcion, imagen, hasta } = HOSTAL.anuncio;
+    const vigente = !hasta || new Date(hasta) > new Date();
+    const tieneContenido = Boolean(titulo || descripcion || imagen);
+    const claveVisto = `hp_anuncio_${titulo || ""}_${hasta || ""}_${imagen || ""}`;
+    if (vigente && tieneContenido && !sessionStorage.getItem(claveVisto)) {
+      const modalWrap = document.createElement("div");
+      modalWrap.className = "modal fade";
+      modalWrap.id = "modalAnuncio";
+      modalWrap.tabIndex = -1;
+      modalWrap.setAttribute("aria-hidden", "true");
+      modalWrap.innerHTML = `
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title mb-0">${esc(titulo || "Aviso")}</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body pt-0">
+              ${imagen ? `<img src="${esc(imagen)}" alt="${esc(titulo || "Anuncio")}" class="w-100 rounded-4 mb-3" style="max-height:260px;object-fit:cover;">` : ""}
+              ${descripcion ? `<p class="mb-0">${esc(descripcion)}</p>` : ""}
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-granate w-100" data-bs-dismiss="modal">Entendido</button>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(modalWrap);
+      modalWrap.addEventListener("hidden.bs.modal", () => {
+        try { sessionStorage.setItem(claveVisto, "1"); } catch { /* ignore */ }
+        modalWrap.remove();
+      });
+      new bootstrap.Modal(modalWrap).show();
+    }
   }
 
   // ---------- 5d. Reseñas de huéspedes ----------

@@ -2,6 +2,13 @@
   "wifiRed": "Hostal_Princess",
   "wifiClave": "princess2026",
   "wifiQrFoto": "",
+  "anuncio": {
+    "activo": false,
+    "titulo": "",
+    "descripcion": "",
+    "imagen": "",
+    "hasta": ""
+  },
   "habitaciones": [
     {
       "nombre": "Individual (Simple)",
