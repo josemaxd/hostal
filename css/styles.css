@@ -733,6 +733,52 @@ body {
 }
 .item-check input { accent-color: var(--granate); }
 
+/* ---------- TARJETA DE MEMBRESÍA ---------- */
+.member-card {
+  background: linear-gradient(135deg, var(--granate) 0%, var(--granate-oscuro) 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(233, 207, 133, .45);
+  box-shadow: 0 10px 24px rgba(111, 27, 41, .28);
+}
+.member-eyebrow {
+  font-size: .65rem;
+  letter-spacing: .16em;
+  color: var(--amarillo);
+  display: block;
+}
+.member-label {
+  display: block;
+  font-size: .65rem;
+  text-transform: uppercase;
+  opacity: .75;
+}
+.member-stamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .4rem;
+}
+.stamp {
+  background: rgba(255, 255, 255, .12);
+  border: 1px dashed rgba(255, 255, 255, .35);
+  border-radius: 10px;
+  padding: .35rem .2rem;
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.stamp-promo {
+  background: rgba(233, 207, 133, .22);
+  border-color: var(--amarillo);
+  color: var(--amarillo);
+}
+.stamp small {
+  display: block;
+  font-size: .65rem;
+}
+
 
 /* ---------- Temas festivos ---------- */
 .hero { position: relative; overflow: hidden; }

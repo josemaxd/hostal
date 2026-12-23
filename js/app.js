@@ -485,19 +485,31 @@ Muchas gracias.`;
 
   const formMembresia = document.getElementById("formMembresia");
   if (formMembresia) {
+    const memNombreEl = document.getElementById("memNombre");
+    const memDniEl = document.getElementById("memDni");
+    const cardMemNombre = document.getElementById("cardMemNombre");
+    const cardMemDni = document.getElementById("cardMemDni");
+
+    const actualizarTarjetaMem = () => {
+      if (cardMemNombre) cardMemNombre.textContent = memNombreEl.value.trim() || "Huésped frecuente";
+      if (cardMemDni) cardMemDni.textContent = memDniEl.value.trim() || "--------";
+    };
+    memNombreEl.addEventListener("input", actualizarTarjetaMem);
+    memDniEl.addEventListener("input", actualizarTarjetaMem);
+
     formMembresia.addEventListener("submit", e => {
       e.preventDefault();
       if (!formMembresia.checkValidity()) {
         formMembresia.classList.add("was-validated");
         return;
       }
-      const nombre = document.getElementById("memNombre").value.trim();
-      const telefono = document.getElementById("memTelefono").value.trim();
+      const nombre = memNombreEl.value.trim();
+      const dni = memDniEl.value.trim();
       const mensaje =
-`Hola ${HOSTAL.nombre}, quisiera registrarme en la membresía de cliente frecuente:
+`Hola ${HOSTAL.nombre}, quisiera solicitar mi tarjeta de membresía:
 
 *Nombre:* ${nombre}
-*Celular:* ${telefono}
+*DNI:* ${dni}
 
 Gracias.`;
 

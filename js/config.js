@@ -30,9 +30,8 @@ const HOSTAL = {
     ]
   },
   membresiaBeneficios: [
-    "10% de descuento desde tu tercera estadía.",
-    "Check-in prioritario y salida flexible según disponibilidad.",
-    "Promociones exclusivas por WhatsApp en fechas especiales."
+    "30% de descuento en la tercera visita.",
+    "50% de descuento en la quinta visita."
   ],
 
   // EJEMPLO para el boceto: cambiar por los datos reales.
