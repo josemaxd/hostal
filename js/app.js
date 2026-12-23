@@ -7,6 +7,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (Array.isArray(data.habitaciones) && data.habitaciones.length) {
         HOSTAL.habitaciones = data.habitaciones;
       }
+      if (typeof data.wifiRed === "string" && data.wifiRed.trim()) {
+        HOSTAL.wifiRed = data.wifiRed.trim();
+      }
+      if (typeof data.wifiClave === "string") {
+        HOSTAL.wifiClave = data.wifiClave;
+      }
+      if (typeof data.wifiQrFoto === "string" && data.wifiQrFoto.trim()) {
+        HOSTAL.wifiQrFoto = data.wifiQrFoto.trim();
+      }
     }
   } catch { /* En apertura local sin servidor usa config.js */ }
 
@@ -392,20 +401,26 @@ Muchas gracias.`;
     const escQr = v => String(v || "").replace(/([\\;,:"])/g, "\\$1");
     let qrGenerado = false;
     modalWifiEl.addEventListener("show.bs.modal", () => {
-      if (qrGenerado || typeof QRCode === "undefined") return;
+      if (qrGenerado) return;
       const red = HOSTAL.wifiRed || "";
       const clave = HOSTAL.wifiClave || "";
-      const payload = `WIFI:T:WPA;S:${escQr(red)};P:${escQr(clave)};;`;
       wifiQrEl.innerHTML = "";
-      new QRCode(wifiQrEl, {
-        text: payload,
-        width: 180,
-        height: 180,
-        colorDark: "#2B1E1E",
-        colorLight: "#FFFFFF",
-        correctLevel: QRCode.CorrectLevel.M
-      });
-      qrGenerado = true;
+
+      if (HOSTAL.wifiQrFoto) {
+        wifiQrEl.innerHTML = `<img src="${esc(HOSTAL.wifiQrFoto)}" alt="Código QR WiFi" style="width:180px;height:180px;object-fit:contain;border-radius:8px;">`;
+        qrGenerado = true;
+      } else if (typeof QRCode !== "undefined") {
+        const payload = `WIFI:T:WPA;S:${escQr(red)};P:${escQr(clave)};;`;
+        new QRCode(wifiQrEl, {
+          text: payload,
+          width: 180,
+          height: 180,
+          colorDark: "#2B1E1E",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        qrGenerado = true;
+      }
 
       const aviso = document.getElementById("wifiQrAviso");
       if (aviso && (!red || /por confirmar/i.test(red) || !clave || /por confirmar/i.test(clave))) {
