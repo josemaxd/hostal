@@ -15,7 +15,7 @@ const HOSTAL = {
   recepcionFin: 22,
 
   checkin: "12:00 p. m.",
-  checkout: "11:00 p. m.",
+  checkout: "11:00 a. m.",
 
   quienesSomos: {
     razonSocial: "INVERSIONES ABI S.A.C.",
@@ -162,7 +162,7 @@ const HOSTAL = {
 
   // Reglamento interno (se muestra en una ventana, ya no hace falta el PDF)
   reglamento: [
-    "Check-in: 12:00 p. m. · Check-out: 11:00 p. m., según disponibilidad.",
+    "Check-in: 12:00 p. m. · Check-out: 11:00 a. m., según disponibilidad.",
     "Presentar documento de identidad de todos los huéspedes al ingresar, según la Ley N.° 30802. Se guarda una copia de documento de identidad para tener soporte ante una fiscalización.",
     "Respetar el silencio entre las 10:00 p. m. y las 7:00 a. m.",
     "No se permite fumar (Ley N.° 29517) ni consumir sustancias ilegales dentro del hostal.",

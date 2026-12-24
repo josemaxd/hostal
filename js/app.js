@@ -953,15 +953,15 @@ Gracias.`;
 
     let texto = "";
     if (modo === "horas") {
-      texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 m. · Salida 11:00 p. m.`;
+      texto = `<i class="bi bi-clock"></i> ${formatoFecha(rango.fecha)} · Ingreso 12:00 p. m. · Salida 11:00 a. m.`;
       texto += todosConPrecio ? ` · Total estimado: <strong>S/ ${totalGlobal}</strong>` : " · Precio por confirmar";
       if (rango.early) texto += `<div class="small mt-1">+ Ingreso anticipado (${earlyPct}% adicional)</div>`;
       if (rango.late) texto += `<div class="small">+ Late check-out (${latePct}% adicional)</div>`;
     } else if (rango) {
-      texto = `<i class="bi bi-moon-stars"></i> ${formatoFecha(rango.inicio)} → ${formatoFecha(rango.fin)} (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}) · Ingreso 12:00 m. · Salida 11:00 p. m.`;
+      texto = `<i class="bi bi-moon-stars"></i> ${formatoFecha(rango.inicio)} → ${formatoFecha(rango.fin)} (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"}) · Ingreso 12:00 p. m. · Salida 11:00 a. m.`;
       texto += todosConPrecio ? ` · Total estimado: <strong>S/ ${totalGlobal}</strong>` : " · Precio por confirmar";
     } else {
-      texto = `<i class="bi bi-moon-stars"></i> Ingreso 12:00 m. · Salida 11:00 p. m.`;
+      texto = `<i class="bi bi-moon-stars"></i> Ingreso 12:00 p. m. · Salida 11:00 a. m.`;
       texto += todosConPrecio ? ` · Tarifa: <strong>S/ ${totalGlobal}</strong> / noche` : " · Precio por confirmar";
     }
     if (todasHabs.length > 1) {
@@ -1035,7 +1035,7 @@ Gracias.`;
     const notas = document.getElementById("rNotas").value.trim();
 
     const detalleTiempo = rango.modo === "horas"
-      ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 m. · Salida 11:00 p. m.${rango.early ? `\n*Ingreso anticipado:* Sí (${earlyPct}% adicional)` : ""}${rango.late ? `\n*Late check-out:* Sí (${latePct}% adicional)` : ""}`
+      ? `*Modalidad:* Por horas\n*Fecha:* ${formatoFecha(rango.fecha)}\n*Horario:* Ingreso 12:00 p. m. · Salida 11:00 a. m.${rango.early ? `\n*Ingreso anticipado:* Sí (${earlyPct}% adicional)` : ""}${rango.late ? `\n*Late check-out:* Sí (${latePct}% adicional)` : ""}`
       : `*Modalidad:* Por noche (${rango.unidades} ${rango.unidades > 1 ? "noches" : "noche"})\n*Llegada:* ${formatoFecha(llegada.value)}\n*Salida:* ${formatoFecha(salida.value)}`;
 
     const detalleMenores = ninos > 0
