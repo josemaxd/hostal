@@ -73,7 +73,7 @@ const HOSTAL = {
     {
       nombre: "IPerú",
       usuario: "Información turística",
-      url: "https://www.peru.travel/es/iperu",
+      url: "https://www.peru.travel/es/datos-utiles/iperu",
       icono: "bi-info-circle",
       clase: "social-iperu"
     }
