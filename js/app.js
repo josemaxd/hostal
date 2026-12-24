@@ -186,12 +186,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
-    items.forEach(h => {
+    items.forEach((h, i) => {
       const fotos = fotosDe(h);
       const precioNoche = h.precio ? `S/ ${h.precio} <small>/ noche</small>` : "Consultar precio";
       const precioHora = h.precioHora ? `<div class="small text-muted">S/ ${h.precioHora} / hora</div>` : "";
       const media = fotos.length
-        ? `<img src="${fotos[0]}" alt="Habitación ${h.nombre}" loading="lazy">`
+        ? `<img src="${fotos[0]}" alt="Habitación ${h.nombre}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async">`
         : `<div class="room-ph"><i class="bi ${h.icono || "bi-door-open"}"></i></div>`;
 
       const amenidades = (h.amenidades || [])
@@ -524,7 +524,7 @@ Muchas gracias.`;
       const notas = document.getElementById("adiNotas").value.trim();
       const waTarget = HOSTAL.whatsappArticulos || HOSTAL.whatsapp;
       const mensaje =
-`Hola ${HOSTAL.nombre}, solicito servicios adicionales:
+        `Hola ${HOSTAL.nombre}, solicito servicios adicionales:
 
 *Habitación:* ${hab}
 *Huésped:* ${nombre}
@@ -633,7 +633,7 @@ Muchas gracias.`;
       const comentario = document.getElementById("valComentario").value.trim();
 
       const mensaje =
-`Hola ${HOSTAL.nombre}, envío mi encuesta de satisfacción:
+        `Hola ${HOSTAL.nombre}, envío mi encuesta de satisfacción:
 
 *Seguridad:* ${seguridad}
 *Limpieza:* ${limpieza}
@@ -671,7 +671,7 @@ Muchas gracias.`;
       const nombre = memNombreEl.value.trim();
       const dni = memDniEl.value.trim();
       const mensaje =
-`Hola ${HOSTAL.nombre}, quisiera solicitar mi tarjeta de fidelización:
+        `Hola ${HOSTAL.nombre}, quisiera solicitar mi tarjeta de fidelización:
 
 *Nombre:* ${nombre}
 *DNI:* ${dni}
@@ -1062,19 +1062,6 @@ ${detalleTiempo}${horaLlegadaTacna ? `\n*Hora aprox. llegada a Tacna:* ${horaLle
     window.open(waUrl, "_blank");
   });
 
-  // ---------- 7. Animaciones de entrada ----------
-  const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const obs = new IntersectionObserver(entradas => {
-      entradas.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i, 3) * 70}ms`;
-      obs.observe(el);
-    });
-  } else {
-    reveals.forEach(el => el.classList.add("visible"));
-  }
+  // ---------- 7. Mostrar secciones al instante ----------
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
 });
