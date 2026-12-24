@@ -1,0 +1,12 @@
+# Evitar listado de carpetas desde el navegador o Google
+Options -Indexes
+
+# Proteger archivos ocultos (.git, .gitignore, etc.)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Evitar que Google indexe el editor privado
+<Files "editor.php">
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+</Files>
