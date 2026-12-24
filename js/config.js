@@ -44,31 +44,38 @@ const HOSTAL = {
 
   telefono: "+51 930 499 050",         // botón "Llamar" (vacío = se oculta)
 
-  instagram: "https://instagram.com/hostalprincess",
+  instagram: "https://www.instagram.com/hotel_princess_tacna?hvrq=eTZyZW1sOWE0eTV4",
   email: "",                            // ej: "hostal@correo.com" (vacío = se oculta)
 
-  // Redes sociales visibles en la sección "Síguenos" (enlaces de ejemplo: cámbialos por los reales).
+  // Redes sociales y enlaces rápidos flotantes
   redes: [
     {
       nombre: "Instagram",
-      usuario: "@hostalprincess",
-      url: "https://instagram.com/hostalprincess",
+      usuario: "@hotel_princess_tacna",
+      url: "https://www.instagram.com/hotel_princess_tacna?hvrq=eTZyZW1sOWE0eTV4",
       icono: "bi-instagram",
       clase: "social-ig"
     },
     {
       nombre: "Facebook",
       usuario: "PRINCESS Hostal ⭐⭐⭐",
-      url: "https://facebook.com/hostalprincess",
+      url: "https://www.facebook.com/share/p/1EKdGzdCew/",
       icono: "bi-facebook",
       clase: "social-fb"
     },
     {
       nombre: "TikTok",
       usuario: "@princesshostal",
-      url: "https://tiktok.com/@princesshostal",
+      url: "https://www.tiktok.com/@princesshostal?_t=8ldxixbxvy9&_r=1&fbclid=IwVERTSAWZapVleHRuA2FlbQIxMABwZG9mAXNydGMGYXBwX2lkDDM1MDY4NTUzMTcyOAABH4JakOicKY-2Cin7-ETNDAiQ785CULfVgbJzBeB7jg2xVevRNT38et7fvj0q_aem_kBwwJbiuR2LYJ-uld8GGMg&sfnsn=wa",
       icono: "bi-tiktok",
       clase: "social-tt"
+    },
+    {
+      nombre: "IPerú",
+      usuario: "Información turística",
+      url: "https://www.peru.travel/es/iperu",
+      icono: "bi-info-circle",
+      clase: "social-iperu"
     }
   ],
 

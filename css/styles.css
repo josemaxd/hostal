@@ -227,79 +227,40 @@ body {
 }
 .footer a { color: var(--amarillo); }
 
-/* ---------- BOTÓN FLOTANTE WHATSAPP + REDES (SPEED DIAL) ---------- */
+/* ---------- BOTÓN FLOTANTE WHATSAPP + REDES ---------- */
 .fab-stack {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 14px;
+  bottom: 14px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: .65rem;
+  flex-direction: row;
+  align-items: center;
+  gap: .5rem;
   z-index: 1030;
   pointer-events: none;
 }
 .fab-menu {
-  display: none;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: .6rem;
-  pointer-events: none;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .45rem;
+  pointer-events: auto;
 }
 .fab-item {
   display: flex;
   align-items: center;
-  gap: .55rem;
   text-decoration: none;
-  opacity: 0;
-  transform: translateY(16px) scale(.8);
-  transition: opacity .2s ease, transform .22s cubic-bezier(.22, 1, .36, 1);
 }
-.fab-stack.open .fab-menu {
-  display: flex;
-  pointer-events: auto;
-}
-.fab-stack.open .fab-item {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-@media (hover: hover) and (pointer: fine) {
-  .fab-stack:hover .fab-menu,
-  .fab-stack:focus-within .fab-menu {
-    display: flex;
-    pointer-events: auto;
-  }
-  .fab-stack:hover .fab-item,
-  .fab-stack:focus-within .fab-item {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-.fab-stack:hover .fab-item:nth-last-child(1),
-.fab-stack.open .fab-item:nth-last-child(1) { transition-delay: 20ms; }
-.fab-stack:hover .fab-item:nth-last-child(2),
-.fab-stack.open .fab-item:nth-last-child(2) { transition-delay: 55ms; }
-.fab-stack:hover .fab-item:nth-last-child(3),
-.fab-stack.open .fab-item:nth-last-child(3) { transition-delay: 90ms; }
-
 .fab-label {
-  background: rgba(43, 30, 30, .88);
-  color: #fff;
-  font-size: .76rem;
-  font-weight: 600;
-  padding: .3rem .65rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
-  backdrop-filter: blur(6px);
+  display: none;
 }
 .fab-bubble {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: #fff;
   background: var(--granate);
   box-shadow: 0 6px 16px rgba(0, 0, 0, .22);
@@ -309,6 +270,7 @@ body {
 .fab-item.social-ig .fab-bubble { background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
 .fab-item.social-fb .fab-bubble { background: #1877F2; }
 .fab-item.social-tt .fab-bubble { background: #111111; }
+.fab-item.social-iperu .fab-bubble { background: #0E7490; }
 
 .wa-float {
   pointer-events: auto;
