@@ -235,32 +235,45 @@ body {
 }
 .footer a { color: var(--amarillo); }
 
-/* ---------- BOTÓN FLOTANTE WHATSAPP + REDES ---------- */
+/* ---------- BOTÓN FLOTANTE WHATSAPP + REDES (DESPLEGABLE) ---------- */
 .fab-stack {
   position: fixed;
-  right: 14px;
-  bottom: 14px;
+  right: 16px;
+  bottom: 16px;
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: .5rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .6rem;
   z-index: 1030;
   pointer-events: none;
 }
 .fab-menu {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .55rem;
+  pointer-events: none;
+}
+.fab-stack.open .fab-menu {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: .45rem;
   pointer-events: auto;
 }
 .fab-item {
   display: flex;
   align-items: center;
+  gap: .55rem;
   text-decoration: none;
 }
 .fab-label {
-  display: none;
+  background: rgba(43, 30, 30, .88);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 600;
+  padding: .3rem .65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(6px);
 }
 .fab-bubble {
   width: 44px;

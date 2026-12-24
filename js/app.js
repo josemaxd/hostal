@@ -316,7 +316,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // ---------- 5b. Redes sociales en botón flotante ----------
+  const fabStack = document.getElementById("fabStack");
   const fabRedes = document.getElementById("fabRedes");
+  const btnFlotante = document.getElementById("btnFlotante");
   const redesActivas = (HOSTAL.redes || []).filter(r => r.url);
   if (fabRedes && redesActivas.length) {
     fabRedes.innerHTML = redesActivas.map(r => `
@@ -324,6 +326,21 @@ document.addEventListener("DOMContentLoaded", async () => {
         <span class="fab-label">${r.nombre}</span>
         <span class="fab-bubble"><i class="bi ${r.icono}"></i></span>
       </a>`).join("");
+  }
+  if (fabStack && btnFlotante && redesActivas.length) {
+    btnFlotante.addEventListener("click", e => {
+      if (!fabStack.classList.contains("open")) {
+        e.preventDefault();
+        fabStack.classList.add("open");
+      } else {
+        fabStack.classList.remove("open");
+      }
+    });
+    document.addEventListener("click", e => {
+      if (!fabStack.contains(e.target)) {
+        fabStack.classList.remove("open");
+      }
+    });
   }
 
   // ---------- 5e. Servicios y reglamento ----------
