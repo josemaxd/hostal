@@ -315,32 +315,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // ---------- 5b. Redes sociales en botón flotante ----------
-  const fabStack = document.getElementById("fabStack");
-  const fabRedes = document.getElementById("fabRedes");
-  const btnFlotante = document.getElementById("btnFlotante");
-  const redesActivas = (HOSTAL.redes || []).filter(r => r.url);
-  if (fabRedes && redesActivas.length) {
-    fabRedes.innerHTML = redesActivas.map(r => `
-      <a class="fab-item ${r.clase || ""}" href="${r.url}" target="_blank" rel="noopener" aria-label="${r.nombre}">
-        <span class="fab-label">${r.nombre}</span>
-        <span class="fab-bubble"><i class="bi ${r.icono}"></i></span>
+  // ---------- 5b. Redes sociales en el pie de página ----------
+  const footerRedes = document.getElementById("footerRedes");
+  const redesSociales = (HOSTAL.redes || []).filter(r => r.url && !/iperu/i.test(r.nombre));
+  if (footerRedes && redesSociales.length) {
+    footerRedes.innerHTML = redesSociales.map(r => `
+      <a class="footer-social-btn ${r.clase || ""}" href="${r.url}" target="_blank" rel="noopener" aria-label="${r.nombre}" title="${r.nombre}">
+        <i class="bi ${r.icono}"></i>
       </a>`).join("");
-  }
-  if (fabStack && btnFlotante && redesActivas.length) {
-    btnFlotante.addEventListener("click", e => {
-      if (!fabStack.classList.contains("open")) {
-        e.preventDefault();
-        fabStack.classList.add("open");
-      } else {
-        fabStack.classList.remove("open");
-      }
-    });
-    document.addEventListener("click", e => {
-      if (!fabStack.contains(e.target)) {
-        fabStack.classList.remove("open");
-      }
-    });
   }
 
   // ---------- 5e. Servicios y reglamento ----------
