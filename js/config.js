@@ -4,7 +4,7 @@ const HOSTAL = {
   whatsapp: "51930499050",              // código de país + número, sin + ni espacios
   whatsappArticulos: "51926456604",     // exclusivo para "Pedir a habitación"
   zonaHoraria: "America/Lima",
-  direccion: "PRINCESS Hostal ⭐⭐⭐ - Av. Gregorio Albarracín 205",
+  direccion: "Av. Gregorio Albarracín 205",
   ciudad: "Tacna, Perú",
   mapsUrl: "https://maps.app.goo.gl/T3QEXTpTPEBCmHwr7",
 
